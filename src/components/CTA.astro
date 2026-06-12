@@ -1,0 +1,93 @@
+---
+---
+
+<section class="cta" id="join">
+  <div class="container cta__inner">
+    <h2 class="cta__heading" data-reveal>
+      Your first session<br />is on us.
+    </h2>
+    <p class="cta__lede prose" data-reveal>
+      No quiz, no sales pitch — just show up, meet a coach, and try a real
+      Prana session. Bring water. Bring a friend if it helps.
+    </p>
+    <div class="cta__actions" data-reveal>
+      <a href="https://wa.me/10000000000" class="btn cta__btn-primary">Message us on WhatsApp</a>
+      <a href="https://instagram.com/prana.xlp" class="btn cta__btn-ghost">@prana.xlp</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta {
+    background: var(--color-primary);
+    color: var(--color-bg);
+    padding-block: var(--space-2xl);
+  }
+
+  .cta__inner {
+    max-width: 44rem;
+  }
+
+  .cta__heading {
+    font-size: var(--fs-display);
+    text-transform: uppercase;
+    margin-bottom: var(--space-md);
+    color: var(--color-bg);
+  }
+
+  .cta__lede {
+    font-size: var(--fs-title);
+    color: color-mix(in oklch, var(--color-bg) 80%, transparent);
+    margin-bottom: var(--space-lg);
+  }
+
+  .cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+
+  .cta__btn-primary,
+  .cta__btn-ghost {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--fs-label);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 1.05em 2.2em;
+    border: 2px solid transparent;
+    border-radius: 2px;
+    transition: background-color var(--duration-fast) var(--ease-out-quart),
+      color var(--duration-fast) var(--ease-out-quart),
+      border-color var(--duration-fast) var(--ease-out-quart),
+      transform var(--duration-fast) var(--ease-out-quart);
+  }
+
+  .cta__btn-primary:active,
+  .cta__btn-ghost:active {
+    transform: translateY(1px);
+  }
+
+  .cta__btn-primary {
+    background: var(--color-bg);
+    color: var(--color-primary);
+  }
+
+  .cta__btn-primary:hover,
+  .cta__btn-primary:focus-visible {
+    background: var(--color-surface);
+  }
+
+  .cta__btn-ghost {
+    background: transparent;
+    color: var(--color-bg);
+    border-color: color-mix(in oklch, var(--color-bg) 40%, transparent);
+  }
+
+  .cta__btn-ghost:hover,
+  .cta__btn-ghost:focus-visible {
+    border-color: var(--color-bg);
+    background: color-mix(in oklch, var(--color-bg) 12%, transparent);
+  }
+</style>

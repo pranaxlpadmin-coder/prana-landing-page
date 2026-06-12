@@ -1,0 +1,216 @@
+@import '@fontsource-variable/archivo';
+@import '@fontsource-variable/archivo/wght-italic.css';
+
+:root {
+  /* Color tokens — OKLCH. "The Ignition Line": near-black canvas, two hot accents. */
+  --color-bg: oklch(0.10 0 0);
+  --color-surface: oklch(0.16 0.012 50);
+  --color-surface-raised: oklch(0.22 0.014 50);
+  --color-ink: oklch(0.97 0.012 50);
+  --color-muted: oklch(0.68 0.02 50);
+
+  --color-primary: oklch(0.62 0.19 50);
+  --color-primary-deep: oklch(0.50 0.17 50);
+  --color-primary-glow: oklch(0.62 0.19 50 / 0.35);
+
+  --color-accent: oklch(0.50 0.18 345);
+  --color-accent-bright: oklch(0.62 0.19 345);
+  --color-accent-glow: oklch(0.50 0.18 345 / 0.35);
+
+  /* Typography */
+  --font-display: 'Archivo Variable', system-ui, sans-serif;
+  --font-body: 'Archivo Variable', system-ui, sans-serif;
+
+  --fs-display: clamp(2.75rem, 5vw + 1.5rem, 6rem);
+  --fs-headline: clamp(2rem, 3vw + 1rem, 3.5rem);
+  --fs-title: clamp(1.25rem, 1vw + 1rem, 1.75rem);
+  --fs-body: clamp(1rem, 0.3vw + 0.9rem, 1.125rem);
+  --fs-label: 0.875rem;
+
+  /* Spacing */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-sm: 1.25rem;
+  --space-md: 2rem;
+  --space-lg: 3.5rem;
+  --space-xl: 6rem;
+  --space-2xl: 9rem;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --duration-fast: 0.2s;
+  --duration-base: 0.6s;
+  --duration-slow: 1.1s;
+
+  /* Z-index scale */
+  --z-base: 0;
+  --z-nav: 100;
+  --z-overlay: 200;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+body.nav-open {
+  overflow: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin: 0;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  max-width: 65ch;
+}
+
+p.prose {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+}
+
+.container {
+  width: min(100% - 2.5rem, 78rem);
+  margin-inline: auto;
+}
+
+@media (min-width: 64rem) {
+  .container {
+    width: min(100% - 6rem, 78rem);
+  }
+}
+
+.eyebrow {
+  font-size: var(--fs-label);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2xs);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-label);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 1.05em 2.2em;
+  border: 2px solid transparent;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out-quart),
+    color var(--duration-fast) var(--ease-out-quart),
+    border-color var(--duration-fast) var(--ease-out-quart),
+    box-shadow var(--duration-fast) var(--ease-out-quart),
+    transform var(--duration-fast) var(--ease-out-quart);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: var(--color-bg);
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  background: oklch(0.68 0.2 50);
+  box-shadow: 0 0 0 6px var(--color-primary-glow);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--color-ink);
+  border-color: color-mix(in oklch, var(--color-ink) 30%, transparent);
+}
+
+.btn-ghost:hover,
+.btn-ghost:focus-visible {
+  border-color: var(--color-ink);
+  background: color-mix(in oklch, var(--color-ink) 8%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent-bright);
+  outline-offset: 3px;
+}
+
+/* Choreographed reveals — hidden only when JS + motion are both available;
+   see the inline script in Layout.astro head. Content is visible by default. */
+.js-reveal [data-reveal] {
+  opacity: 0;
+  transform: translateY(2rem);
+}
+
+.js-reveal .hero__line {
+  opacity: 0;
+  transform: translateY(0.4em);
+}
+
+.js-reveal .hero__foot {
+  opacity: 0;
+  transform: translateY(1rem);
+}
+
+.js-reveal .hero__marquee {
+  opacity: 0;
+}

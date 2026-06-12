@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//mnt/c/Users/Manuel/OneDrive/Documents/Proyectos/prana-claude/**)",
+      "Read(//tmp/**)",
+      "Bash(rm -rf prana-scaffold)",
+      "Bash(npm create *)",
+      "Bash(cp -r /tmp/prana-scaffold/.gitignore /tmp/prana-scaffold/.vscode /tmp/prana-scaffold/astro.config.mjs /tmp/prana-scaffold/package.json /tmp/prana-scaffold/tsconfig.json /tmp/prana-scaffold/public /tmp/prana-scaffold/src .)",
+      "Bash(rm -rf /tmp/prana-scaffold)",
+      "Bash(npm install *)",
+      "Bash(node *)",
+      "WebFetch(domain:unsplash.com)",
+      "WebFetch(domain:images.unsplash.com)",
+      "Bash(npx astro *)",
+      "Bash(npm i *)",
+      "Bash(npx tsc *)"
+    ]
+  },
+  "enabledPlugins": {
+    "impeccable@impeccable": true
+  }
+}

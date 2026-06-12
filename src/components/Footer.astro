@@ -1,0 +1,84 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <a href="#top" class="footer__logo">
+      <span class="footer__logo-mark" aria-hidden="true">P</span>
+      <span>Prana</span>
+    </a>
+
+    <p class="footer__meta">
+      &copy; {year} Prana Hyrox Training. All rights reserved.
+    </p>
+
+    <nav class="footer__social" aria-label="Social media">
+      <a href="https://instagram.com/prana.xlp">Instagram</a>
+      <a href="https://tiktok.com/@prana.xlp">TikTok</a>
+    </nav>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    padding-block: var(--space-lg);
+    border-top: 1px solid color-mix(in oklch, var(--color-ink) 10%, transparent);
+  }
+
+  .footer__inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    align-items: flex-start;
+    font-size: var(--fs-label);
+    color: var(--color-muted);
+  }
+
+  .footer__logo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.125rem;
+    text-decoration: none;
+    color: var(--color-ink);
+  }
+
+  .footer__logo-mark {
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    background: var(--color-primary);
+    color: var(--color-bg);
+    font-weight: 800;
+    border-radius: 2px;
+  }
+
+  .footer__social {
+    display: flex;
+    gap: var(--space-md);
+  }
+
+  .footer__social a {
+    text-decoration: none;
+    color: var(--color-muted);
+    font-weight: 600;
+    transition: color var(--duration-fast) var(--ease-out-quart);
+  }
+
+  .footer__social a:hover,
+  .footer__social a:focus-visible {
+    color: var(--color-ink);
+  }
+
+  @media (min-width: 48rem) {
+    .footer__inner {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+</style>

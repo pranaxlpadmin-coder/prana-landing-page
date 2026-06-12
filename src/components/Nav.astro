@@ -1,0 +1,280 @@
+---
+const links = [
+  { href: '#hyrox', label: 'What is Hyrox' },
+  { href: '#programs', label: 'Programs' },
+  { href: '#coaches', label: 'Coaches' },
+  { href: '#location', label: 'Location' },
+];
+---
+
+<header class="nav" data-nav>
+  <div class="container nav__inner">
+    <a href="#top" class="nav__logo">
+      <span class="nav__logo-mark" aria-hidden="true">P</span>
+      <span>Prana</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      {links.map((link) => (
+        <a href={link.href}>{link.label}</a>
+      ))}
+    </nav>
+
+    <a href="#join" class="btn btn-primary nav__cta">Free Session</a>
+
+    <button
+      type="button"
+      class="nav__toggle"
+      aria-label="Open menu"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      data-nav-toggle
+    >
+      <span class="nav__toggle-bar"></span>
+      <span class="nav__toggle-bar"></span>
+    </button>
+  </div>
+
+  <div class="nav__mobile" id="mobile-menu" data-nav-mobile>
+    <nav class="nav__mobile-links" aria-label="Mobile">
+      {links.map((link) => (
+        <a href={link.href}>{link.label}</a>
+      ))}
+      <a href="#join" class="btn btn-primary nav__mobile-cta">Free Session</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const nav = document.querySelector('[data-nav]');
+  if (nav) {
+    const onScroll = () => {
+      nav.classList.toggle('nav--solid', window.scrollY > 24);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
+  const toggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+  const mobile = document.querySelector<HTMLElement>('[data-nav-mobile]');
+
+  if (toggle && mobile) {
+    const close = () => {
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Open menu');
+      mobile.classList.remove('nav__mobile--open');
+      document.body.classList.remove('nav-open');
+    };
+
+    toggle.addEventListener('click', () => {
+      const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+      if (isOpen) {
+        close();
+      } else {
+        toggle.setAttribute('aria-expanded', 'true');
+        toggle.setAttribute('aria-label', 'Close menu');
+        mobile.classList.add('nav__mobile--open');
+        document.body.classList.add('nav-open');
+      }
+    });
+
+    mobile.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', close);
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') close();
+    });
+  }
+</script>
+
+<style>
+  .nav {
+    position: fixed;
+    inset-inline: 0;
+    top: 0;
+    z-index: var(--z-nav);
+    padding-block: var(--space-sm);
+    background: linear-gradient(to bottom, color-mix(in oklch, var(--color-bg) 70%, transparent), transparent);
+    transition: background-color var(--duration-base) var(--ease-out-quart),
+      box-shadow var(--duration-base) var(--ease-out-quart),
+      padding-block var(--duration-base) var(--ease-out-quart);
+  }
+
+  .nav--solid {
+    background: color-mix(in oklch, var(--color-bg) 92%, transparent);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 1px 0 color-mix(in oklch, var(--color-ink) 8%, transparent);
+    padding-block: var(--space-2xs);
+  }
+
+  .nav__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+  }
+
+  .nav__logo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.25rem;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    color: var(--color-ink);
+  }
+
+  .nav__logo-mark {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    background: var(--color-primary);
+    color: var(--color-bg);
+    font-weight: 800;
+    border-radius: 2px;
+  }
+
+  .nav__links {
+    display: none;
+    align-items: center;
+    gap: var(--space-md);
+    font-weight: 600;
+    font-size: var(--fs-label);
+  }
+
+  .nav__links a {
+    text-decoration: none;
+    color: var(--color-muted);
+    transition: color var(--duration-fast) var(--ease-out-quart);
+  }
+
+  .nav__links a:hover,
+  .nav__links a:focus-visible {
+    color: var(--color-ink);
+  }
+
+  .nav__cta {
+    display: none;
+    padding: 0.7em 1.4em;
+    font-size: 0.75rem;
+  }
+
+  @media (min-width: 28rem) {
+    .nav__cta {
+      display: inline-flex;
+    }
+  }
+
+  .nav__toggle {
+    display: grid;
+    place-items: center;
+    gap: 0.3rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-inline-start: var(--space-2xs);
+    background: transparent;
+    border: 1px solid color-mix(in oklch, var(--color-ink) 25%, transparent);
+    border-radius: 2px;
+    cursor: pointer;
+    transition: border-color var(--duration-fast) var(--ease-out-quart);
+  }
+
+  .nav__toggle:hover,
+  .nav__toggle:focus-visible {
+    border-color: var(--color-ink);
+  }
+
+  .nav__toggle-bar {
+    display: block;
+    width: 1.25rem;
+    height: 2px;
+    background: var(--color-ink);
+    transition: transform var(--duration-fast) var(--ease-out-quart),
+      opacity var(--duration-fast) var(--ease-out-quart);
+  }
+
+  .nav__toggle[aria-expanded='true'] .nav__toggle-bar:first-child {
+    transform: translateY(4px) rotate(45deg);
+  }
+
+  .nav__toggle[aria-expanded='true'] .nav__toggle-bar:last-child {
+    transform: translateY(-4px) rotate(-45deg);
+  }
+
+  .nav__mobile {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-overlay);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: color-mix(in oklch, var(--color-bg) 97%, transparent);
+    backdrop-filter: blur(12px);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-1rem);
+    transition: opacity var(--duration-base) var(--ease-out-quart),
+      transform var(--duration-base) var(--ease-out-quart),
+      visibility 0s var(--duration-base);
+  }
+
+  .nav__mobile--open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    transition: opacity var(--duration-base) var(--ease-out-quart),
+      transform var(--duration-base) var(--ease-out-quart),
+      visibility 0s 0s;
+  }
+
+  .nav__mobile-links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-lg);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(1.75rem, 8vw, 3rem);
+    text-transform: uppercase;
+  }
+
+  .nav__mobile-links a {
+    text-decoration: none;
+    color: var(--color-ink);
+    transition: color var(--duration-fast) var(--ease-out-quart);
+  }
+
+  .nav__mobile-links a:hover,
+  .nav__mobile-links a:focus-visible {
+    color: var(--color-primary);
+  }
+
+  .nav__mobile-cta {
+    margin-top: var(--space-sm);
+    font-size: var(--fs-label);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav__mobile {
+      transition: none;
+    }
+
+    .nav__mobile--open {
+      transition: none;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .nav__links {
+      display: flex;
+    }
+
+    .nav__toggle {
+      display: none;
+    }
+  }
+</style>

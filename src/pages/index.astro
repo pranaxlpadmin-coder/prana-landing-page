@@ -1,0 +1,66 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import AboutHyrox from '../components/AboutHyrox.astro';
+import Programs from '../components/Programs.astro';
+import Coaches from '../components/Coaches.astro';
+import Location from '../components/Location.astro';
+import CTA from '../components/CTA.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout>
+  <Nav />
+  <main>
+    <Hero />
+    <AboutHyrox />
+    <Programs />
+    <Coaches />
+    <Location />
+    <CTA />
+  </main>
+  <Footer />
+
+  <script>
+    import { animate, inView, stagger } from 'motion';
+
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    if (!prefersReducedMotion) {
+      // Hero entrance: staggered headline lines, then lede/actions, then marquee.
+      animate(
+        Array.from(document.querySelectorAll<Element>('.hero__line')),
+        { opacity: [0, 1], transform: ['translateY(0.4em)', 'translateY(0)'] },
+        { duration: 0.9, delay: stagger(0.12, { startDelay: 0.2 }), easing: [0.16, 1, 0.3, 1] }
+      );
+      animate(
+        Array.from(document.querySelectorAll<Element>('.hero__foot')),
+        { opacity: [0, 1], transform: ['translateY(1rem)', 'translateY(0)'] },
+        { duration: 0.8, delay: 0.7, easing: [0.16, 1, 0.3, 1] }
+      );
+      animate(
+        Array.from(document.querySelectorAll<Element>('.hero__marquee')),
+        { opacity: [0, 1] },
+        { duration: 1, delay: 1, easing: [0.16, 1, 0.3, 1] }
+      );
+
+      // Scroll-driven reveals for everything else.
+      document.querySelectorAll<Element>('main section:not(#top) [data-reveal]').forEach((el) => {
+        inView(
+          el,
+          () => {
+            animate(
+              el,
+              { opacity: [0, 1], transform: ['translateY(2rem)', 'translateY(0)'] },
+              { duration: 0.8, easing: [0.16, 1, 0.3, 1] }
+            );
+          },
+          { margin: '0px 0px -10% 0px' }
+        );
+      });
+    }
+  </script>
+</Layout>

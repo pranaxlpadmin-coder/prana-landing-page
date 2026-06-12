@@ -1,0 +1,156 @@
+---
+---
+
+<section class="hero" id="top">
+  <div class="hero__media" aria-hidden="true">
+    <img
+      src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=2000&q=80"
+      alt=""
+      fetchpriority="high"
+    />
+    <div class="hero__scrim"></div>
+  </div>
+
+  <div class="container hero__content">
+    <h1 class="hero__title">
+      <span class="hero__line">RUN.</span>
+      <span class="hero__line hero__line--accent">WORK.</span>
+      <span class="hero__line">RUN AGAIN.</span>
+    </h1>
+
+    <div class="hero__foot">
+      <p class="hero__lede prose">
+        Prana is a Hyrox training center — eight functional stations,
+        eight 1km runs, one floor that doesn't care about your excuses.
+        Built for first-timers and podium-chasers alike.
+      </p>
+      <div class="hero__actions">
+        <a href="#join" class="btn btn-primary">Book a Free Session</a>
+        <a href="#hyrox" class="btn btn-ghost">What is Hyrox?</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero__marquee" aria-hidden="true">
+    <div class="hero__marquee-track">
+      <span>SKI ERG</span><span>SLED PUSH</span><span>SLED PULL</span><span>BURPEE BROAD JUMPS</span><span>ROW</span><span>FARMERS CARRY</span><span>SANDBAG LUNGES</span><span>WALL BALLS</span>
+      <span>SKI ERG</span><span>SLED PUSH</span><span>SLED PULL</span><span>BURPEE BROAD JUMPS</span><span>ROW</span><span>FARMERS CARRY</span><span>SANDBAG LUNGES</span><span>WALL BALLS</span>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .hero__media {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+
+  .hero__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 35%;
+  }
+
+  .hero__scrim {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to top, var(--color-bg) 5%, color-mix(in oklch, var(--color-bg) 25%, transparent) 55%, color-mix(in oklch, var(--color-bg) 65%, transparent) 100%),
+      linear-gradient(to right, color-mix(in oklch, var(--color-bg) 55%, transparent), transparent 70%);
+  }
+
+  .hero__content {
+    padding-block: var(--space-2xl) var(--space-lg);
+  }
+
+  .hero__title {
+    font-size: clamp(2.5rem, 11vw, 6rem);
+    line-height: 0.94;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    display: flex;
+    flex-direction: column;
+    gap: 0.05em;
+  }
+
+  .hero__line {
+    display: block;
+  }
+
+  .hero__line--accent {
+    color: var(--color-primary);
+  }
+
+  .hero__foot {
+    margin-top: var(--space-lg);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-md);
+  }
+
+  .hero__lede {
+    max-width: 38ch;
+    font-size: var(--fs-title);
+    color: var(--color-ink);
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+
+  .hero__marquee {
+    border-top: 1px solid color-mix(in oklch, var(--color-ink) 12%, transparent);
+    overflow: hidden;
+    padding-block: var(--space-sm);
+  }
+
+  .hero__marquee-track {
+    display: flex;
+    gap: 2.5rem;
+    width: max-content;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(0.9rem, 1.6vw, 1.25rem);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    animation: marquee 36s linear infinite;
+  }
+
+  .hero__marquee-track span:nth-child(odd) {
+    color: var(--color-accent-bright);
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero__marquee-track {
+      animation: none;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .hero__lede {
+      font-size: 1.375rem;
+    }
+  }
+</style>

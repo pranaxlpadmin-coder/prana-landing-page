@@ -1,0 +1,141 @@
+---
+// Address, hours, and contact details are placeholders — replace with real info.
+const hours = [
+  { day: 'Monday – Friday', time: '6:00 – 21:00' },
+  { day: 'Saturday', time: '8:00 – 14:00' },
+  { day: 'Sunday', time: 'Open floor · 9:00 – 12:00' },
+];
+---
+
+<section class="location" id="location">
+  <div class="location__media" aria-hidden="true">
+    <img
+      src="https://images.unsplash.com/photo-1778828450059-f39d5bbb01af?auto=format&fit=crop&w=1800&q=80"
+      alt=""
+      loading="lazy"
+    />
+    <div class="location__scrim"></div>
+  </div>
+
+  <div class="container location__panel" data-reveal>
+    <h2 class="location__heading">Find the floor.</h2>
+
+    <dl class="location__details">
+      <div>
+        <dt>Address</dt>
+        <dd>1245 Industrial Ave, Suite 4 — [Placeholder]</dd>
+      </div>
+      <div>
+        <dt>Hours</dt>
+        <dd>
+          <ul class="location__hours">
+            {hours.map((h) => (
+              <li><span>{h.day}</span><span>{h.time}</span></li>
+            ))}
+          </ul>
+        </dd>
+      </div>
+      <div>
+        <dt>Contact</dt>
+        <dd>
+          <a href="tel:+10000000000">(000) 000-0000</a><br />
+          <a href="mailto:hello@prana-xlp.com">hello@prana-xlp.com</a>
+        </dd>
+      </div>
+    </dl>
+
+    <a href="#join" class="btn btn-primary location__cta">Get Directions</a>
+  </div>
+</section>
+
+<style>
+  .location {
+    position: relative;
+    min-height: 36rem;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .location__media {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+
+  .location__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .location__scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, var(--color-bg) 15%, color-mix(in oklch, var(--color-bg) 35%, transparent) 60%, color-mix(in oklch, var(--color-bg) 60%, transparent) 100%);
+  }
+
+  .location__panel {
+    padding-block: var(--space-xl);
+    max-width: 36rem;
+  }
+
+  .location__heading {
+    font-size: var(--fs-headline);
+    margin-bottom: var(--space-md);
+  }
+
+  .location__details {
+    display: grid;
+    gap: var(--space-md);
+    margin: 0 0 var(--space-lg);
+  }
+
+  .location__details dt {
+    font-weight: 700;
+    color: var(--color-accent-bright);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: var(--fs-label);
+    margin-bottom: var(--space-2xs);
+  }
+
+  .location__details dd {
+    margin: 0;
+    color: var(--color-ink);
+    font-size: var(--fs-body);
+  }
+
+  .location__details a {
+    text-decoration: none;
+    border-bottom: 1px solid color-mix(in oklch, var(--color-ink) 30%, transparent);
+    transition: border-color var(--duration-fast) var(--ease-out-quart);
+  }
+
+  .location__details a:hover,
+  .location__details a:focus-visible {
+    border-color: var(--color-ink);
+  }
+
+  .location__hours {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-2xs);
+  }
+
+  .location__hours li {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-md);
+    max-width: 26rem;
+    border-bottom: 1px solid color-mix(in oklch, var(--color-ink) 10%, transparent);
+    padding-bottom: var(--space-3xs);
+  }
+
+  .location__hours li span:last-child {
+    color: var(--color-muted);
+  }
+</style>
