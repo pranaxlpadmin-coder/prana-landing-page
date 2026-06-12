@@ -22,3 +22,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# large local reference media (kept out of history; brand stills are committed)
+resources/*.mp4

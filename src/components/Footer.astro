@@ -1,21 +1,21 @@
 ---
+import Wordmark from './Wordmark.astro';
 const year = new Date().getFullYear();
 ---
 
 <footer class="footer">
   <div class="container footer__inner">
-    <a href="#top" class="footer__logo">
-      <span class="footer__logo-mark" aria-hidden="true">P</span>
-      <span>Prana</span>
+    <a href="#top" class="footer__logo" aria-label="Prana — inicio">
+      <Wordmark class="footer__wordmark" />
     </a>
 
     <p class="footer__meta">
-      &copy; {year} Prana Hyrox Training. All rights reserved.
+      &copy; {year} Prana Training Studio · Xalapa, Ver.
     </p>
 
-    <nav class="footer__social" aria-label="Social media">
-      <a href="https://instagram.com/prana.xlp">Instagram</a>
-      <a href="https://tiktok.com/@prana.xlp">TikTok</a>
+    <nav class="footer__social" aria-label="Redes sociales">
+      <a href="https://www.instagram.com/pranaxl/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/photo/?fbid=122117227982334062&set=a.122117228000334062" target="_blank" rel="noopener">Facebook</a>
     </nav>
   </div>
 </footer>
@@ -36,25 +36,20 @@ const year = new Date().getFullYear();
   }
 
   .footer__logo {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: var(--space-2xs);
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 1.125rem;
     text-decoration: none;
     color: var(--color-ink);
   }
 
-  .footer__logo-mark {
-    display: grid;
-    place-items: center;
-    width: 1.75rem;
-    height: 1.75rem;
-    background: var(--color-primary);
-    color: var(--color-bg);
-    font-weight: 800;
-    border-radius: 2px;
+  .footer__wordmark {
+    font-size: 1.2rem;
+  }
+
+  .footer__logo:hover :global(.wordmark__mark),
+  .footer__logo:focus-visible :global(.wordmark__mark) {
+    fill: var(--color-primary);
+    filter: drop-shadow(0 0 0.45rem var(--color-primary-glow));
   }
 
   .footer__social {

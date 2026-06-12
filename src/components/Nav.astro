@@ -1,31 +1,32 @@
 ---
+import Wordmark from './Wordmark.astro';
+
 const links = [
-  { href: '#hyrox', label: 'What is Hyrox' },
-  { href: '#programs', label: 'Programs' },
+  { href: '#hyrox', label: 'Qué es Hyrox' },
+  { href: '#programs', label: 'Programas' },
   { href: '#coaches', label: 'Coaches' },
-  { href: '#location', label: 'Location' },
+  { href: '#location', label: 'Ubicación' },
 ];
 ---
 
 <header class="nav" data-nav>
   <div class="container nav__inner">
-    <a href="#top" class="nav__logo">
-      <span class="nav__logo-mark" aria-hidden="true">P</span>
-      <span>Prana</span>
+    <a href="#top" class="nav__logo" aria-label="Prana — inicio">
+      <Wordmark class="nav__wordmark" />
     </a>
 
-    <nav class="nav__links" aria-label="Primary">
+    <nav class="nav__links" aria-label="Principal">
       {links.map((link) => (
         <a href={link.href}>{link.label}</a>
       ))}
     </nav>
 
-    <a href="#join" class="btn btn-primary nav__cta">Free Session</a>
+    <a href="#join" class="btn btn-primary nav__cta">Sesión gratis</a>
 
     <button
       type="button"
       class="nav__toggle"
-      aria-label="Open menu"
+      aria-label="Abrir menú"
       aria-expanded="false"
       aria-controls="mobile-menu"
       data-nav-toggle
@@ -36,11 +37,11 @@ const links = [
   </div>
 
   <div class="nav__mobile" id="mobile-menu" data-nav-mobile>
-    <nav class="nav__mobile-links" aria-label="Mobile">
+    <nav class="nav__mobile-links" aria-label="Móvil">
       {links.map((link) => (
         <a href={link.href}>{link.label}</a>
       ))}
-      <a href="#join" class="btn btn-primary nav__mobile-cta">Free Session</a>
+      <a href="#join" class="btn btn-primary nav__mobile-cta">Sesión gratis</a>
     </nav>
   </div>
 </header>
@@ -61,7 +62,7 @@ const links = [
   if (toggle && mobile) {
     const close = () => {
       toggle.setAttribute('aria-expanded', 'false');
-      toggle.setAttribute('aria-label', 'Open menu');
+      toggle.setAttribute('aria-label', 'Abrir menú');
       mobile.classList.remove('nav__mobile--open');
       document.body.classList.remove('nav-open');
     };
@@ -72,7 +73,7 @@ const links = [
         close();
       } else {
         toggle.setAttribute('aria-expanded', 'true');
-        toggle.setAttribute('aria-label', 'Close menu');
+        toggle.setAttribute('aria-label', 'Cerrar menú');
         mobile.classList.add('nav__mobile--open');
         document.body.classList.add('nav-open');
       }
@@ -116,26 +117,21 @@ const links = [
   }
 
   .nav__logo {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: var(--space-2xs);
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 1.25rem;
-    letter-spacing: -0.01em;
     text-decoration: none;
     color: var(--color-ink);
   }
 
-  .nav__logo-mark {
-    display: grid;
-    place-items: center;
-    width: 2rem;
-    height: 2rem;
-    background: var(--color-primary);
-    color: var(--color-bg);
-    font-weight: 800;
-    border-radius: 2px;
+  .nav__wordmark {
+    font-size: 1.35rem;
+  }
+
+  /* Reach for the logo and the Λ peaks catch the neon. */
+  .nav__logo:hover :global(.wordmark__mark),
+  .nav__logo:focus-visible :global(.wordmark__mark) {
+    fill: var(--color-primary);
+    filter: drop-shadow(0 0 0.45rem var(--color-primary-glow));
   }
 
   .nav__links {
