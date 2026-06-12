@@ -1,32 +1,43 @@
 ---
-// Address, hours, and contact details are placeholders — replace with real info.
+// Dirección real de Prana Training Studio (Xalapa). Horarios provisionales — confirmar.
+const mapsUrl =
+  'https://www.google.com/maps/place/Prana+Training+Studio/@19.5196834,-96.8712626,17z/data=!3m1!4b1!4m6!3m5!1s0x85db33aa66db6a45:0x99631d56eac04e24!8m2!3d19.5196834!4d-96.8712626!16s%2Fg%2F11whr4n0v4';
+const instagramUrl = 'https://www.instagram.com/pranaxl/';
+const whatsappUrl = 'https://wa.me/520000000000'; // TODO: número real de WhatsApp
+
 const hours = [
-  { day: 'Monday – Friday', time: '6:00 – 21:00' },
-  { day: 'Saturday', time: '8:00 – 14:00' },
-  { day: 'Sunday', time: 'Open floor · 9:00 – 12:00' },
+  { day: 'Lunes – Viernes', time: '6:00 – 21:00' },
+  { day: 'Sábado', time: '8:00 – 14:00' },
+  { day: 'Domingo', time: 'Piso abierto · 9:00 – 12:00' },
 ];
 ---
 
 <section class="location" id="location">
-  <div class="location__media" aria-hidden="true">
+  <div class="location__media">
     <img
-      src="https://images.unsplash.com/photo-1778828450059-f39d5bbb01af?auto=format&fit=crop&w=1800&q=80"
-      alt=""
+      src="/signage-lime.jpg"
+      alt="Letrero de Prana Training Studio: las letras PRΛNA en relieve metálico sobre concreto, iluminadas por un neón verde lima."
       loading="lazy"
+      width="768"
+      height="768"
     />
     <div class="location__scrim"></div>
   </div>
 
   <div class="container location__panel" data-reveal>
-    <h2 class="location__heading">Find the floor.</h2>
+    <h2 class="location__heading">Dónde entrenamos.</h2>
 
     <dl class="location__details">
       <div>
-        <dt>Address</dt>
-        <dd>1245 Industrial Ave, Suite 4 — [Placeholder]</dd>
+        <dt>Dirección</dt>
+        <dd>
+          P.º de los Alpes 31, Piso 3<br />
+          Real del Bosque, 91193<br />
+          Xalapa-Enríquez, Ver.
+        </dd>
       </div>
       <div>
-        <dt>Hours</dt>
+        <dt>Horario</dt>
         <dd>
           <ul class="location__hours">
             {hours.map((h) => (
@@ -36,15 +47,15 @@ const hours = [
         </dd>
       </div>
       <div>
-        <dt>Contact</dt>
+        <dt>Contacto</dt>
         <dd>
-          <a href="tel:+10000000000">(000) 000-0000</a><br />
-          <a href="mailto:hello@prana-xlp.com">hello@prana-xlp.com</a>
+          <a href={instagramUrl} target="_blank" rel="noopener">@pranaxl</a><br />
+          <a href={whatsappUrl} target="_blank" rel="noopener">WhatsApp</a>
         </dd>
       </div>
     </dl>
 
-    <a href="#join" class="btn btn-primary location__cta">Get Directions</a>
+    <a href={mapsUrl} target="_blank" rel="noopener" class="btn btn-primary location__cta">Cómo llegar</a>
   </div>
 </section>
 
@@ -68,6 +79,7 @@ const hours = [
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center 30%;
   }
 
   .location__scrim {

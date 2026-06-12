@@ -7,13 +7,13 @@ interface Props {
 }
 
 const {
-  title = 'Prana — Hyrox Training Center',
-  description = 'Prana is a Hyrox functional training center. Race-day intensity, every session. Train where running meets strength.',
+  title = 'Prana Training Studio — Entrenamiento Hyrox en Xalapa',
+  description = 'Prana es un centro de entrenamiento funcional Hyrox en Xalapa. Intensidad de día de carrera en cada sesión: donde correr se junta con la fuerza.',
 } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="es-MX">
   <head>
     <meta charset="utf-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -31,6 +31,39 @@ const {
     </script>
   </head>
   <body>
+    <div class="ignition-rail" aria-hidden="true"><span></span></div>
     <slot />
+
+    <script>
+      // Feed scroll progress (0–1) into --scroll for the ignition rail.
+      const root = document.documentElement;
+      let ticking = false;
+      const update = () => {
+        const max = root.scrollHeight - window.innerHeight;
+        const p = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
+        root.style.setProperty('--scroll', p.toFixed(4));
+        ticking = false;
+      };
+      update();
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(update);
+          }
+        },
+        { passive: true }
+      );
+      window.addEventListener('resize', update, { passive: true });
+
+      // A note for the curious dev poking around in here.
+      console.log(
+        '%cΛ PRΛNA%c  TRAINING STUDIO\n%cEl reto de verdad está en el piso, no en la consola.\n¿Curioso/a? Trae esa misma actitud al gimnasio → https://instagram.com/pranaxl',
+        'color:#b3ee55;font-weight:700;font-size:14px;',
+        'color:#8a8a8a;font-weight:700;font-size:11px;letter-spacing:2px;',
+        'color:#c9c9c9;font-size:12px;line-height:1.7;'
+      );
+    </script>
   </body>
 </html>

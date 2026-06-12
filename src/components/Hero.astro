@@ -11,22 +11,35 @@
     <div class="hero__scrim"></div>
   </div>
 
+  <div class="hero__brand" aria-hidden="true">
+    <span class="hero__brand-letters hero__brand-letters--l">PR</span>
+    <svg
+      class="hero__brand-mark"
+      viewBox="8 12 84 76"
+      preserveAspectRatio="xMidYMid meet"
+    >
+      <path d="M46 12 H54 L92 88 H72 L50 46 L28 88 H8 Z" pathLength="1" />
+    </svg>
+    <span class="hero__brand-letters hero__brand-letters--r">NA</span>
+  </div>
+
   <div class="container hero__content">
     <h1 class="hero__title">
-      <span class="hero__line">RUN.</span>
-      <span class="hero__line hero__line--accent">WORK.</span>
-      <span class="hero__line">RUN AGAIN.</span>
+      <span class="hero__line">CORRE.</span>
+      <span class="hero__line hero__line--accent">ENTRENA.</span>
+      <span class="hero__line">REPITE.</span>
     </h1>
 
     <div class="hero__foot">
       <p class="hero__lede prose">
-        Prana is a Hyrox training center — eight functional stations,
-        eight 1km runs, one floor that doesn't care about your excuses.
-        Built for first-timers and podium-chasers alike.
+        Prana es un centro de entrenamiento Hyrox — ocho estaciones
+        funcionales, ocho carreras de 1&nbsp;km y un piso al que no le
+        importan tus excusas. Hecho para quien empieza y para quien va
+        por el podio.
       </p>
       <div class="hero__actions">
-        <a href="#join" class="btn btn-primary">Book a Free Session</a>
-        <a href="#hyrox" class="btn btn-ghost">What is Hyrox?</a>
+        <a href="#join" class="btn btn-primary">Reserva tu sesión gratis</a>
+        <a href="#hyrox" class="btn btn-ghost">¿Qué es Hyrox?</a>
       </div>
     </div>
   </div>
@@ -72,17 +85,82 @@
   }
 
   .hero__content {
+    position: relative;
+    z-index: 1;
     padding-block: var(--space-2xl) var(--space-lg);
+  }
+
+  /* Centred PRΛNA watermark. On load the serif letters fade in closed over the
+     middle, then part outward to open a gap where the Λ mark strokes itself in. */
+  .hero__brand {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.04em;
+    pointer-events: none;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-optical-sizing: auto;
+    font-variation-settings: 'opsz' 144, 'SOFT' 0, 'WONK' 0;
+    font-size: clamp(4rem, 17vw, 15rem);
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+  }
+
+  .hero__brand-letters {
+    color: var(--color-ink);
+    opacity: 0.14;
+  }
+
+  .hero__brand-letters--l {
+    animation: brand-open-l 1.7s var(--ease-out-expo) both;
+  }
+
+  .hero__brand-letters--r {
+    animation: brand-open-r 1.7s var(--ease-out-expo) both;
+  }
+
+  .hero__brand-mark {
+    height: 0.72em;
+    width: auto;
+    fill: none;
+    stroke: var(--color-primary);
+    stroke-width: 1.5;
+    vector-effect: non-scaling-stroke;
+    opacity: 0.5;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: brand-draw 1.7s var(--ease-out-expo) 0.85s forwards;
+  }
+
+  @keyframes brand-open-l {
+    0% { opacity: 0; transform: translateX(0.62em); }
+    42% { opacity: 0.14; transform: translateX(0.62em); }
+    100% { opacity: 0.14; transform: translateX(0); }
+  }
+
+  @keyframes brand-open-r {
+    0% { opacity: 0; transform: translateX(-0.62em); }
+    42% { opacity: 0.14; transform: translateX(-0.62em); }
+    100% { opacity: 0.14; transform: translateX(0); }
+  }
+
+  @keyframes brand-draw {
+    to { stroke-dashoffset: 0; }
   }
 
   .hero__title {
     font-size: clamp(2.5rem, 11vw, 6rem);
-    line-height: 0.94;
-    letter-spacing: -0.03em;
+    line-height: 0.98;
+    letter-spacing: -0.005em;
     text-transform: uppercase;
     display: flex;
     flex-direction: column;
-    gap: 0.05em;
+    gap: 0.04em;
   }
 
   .hero__line {
@@ -115,6 +193,8 @@
   }
 
   .hero__marquee {
+    position: relative;
+    z-index: 1;
     border-top: 1px solid color-mix(in oklch, var(--color-ink) 12%, transparent);
     overflow: hidden;
     padding-block: var(--space-sm);
@@ -124,7 +204,7 @@
     display: flex;
     gap: 2.5rem;
     width: max-content;
-    font-family: var(--font-display);
+    font-family: var(--font-body);
     font-weight: 800;
     font-size: clamp(0.9rem, 1.6vw, 1.25rem);
     letter-spacing: 0.04em;
@@ -137,6 +217,13 @@
     color: var(--color-accent-bright);
   }
 
+  /* Hover the station belt to hold it still and read one — the dim names light up. */
+  .hero__marquee:hover .hero__marquee-track,
+  .hero__marquee:focus-within .hero__marquee-track {
+    animation-play-state: paused;
+    color: var(--color-ink);
+  }
+
   @keyframes marquee {
     from { transform: translateX(0); }
     to { transform: translateX(-50%); }
@@ -145,6 +232,21 @@
   @media (prefers-reduced-motion: reduce) {
     .hero__marquee-track {
       animation: none;
+    }
+
+    /* Skip the reveal choreography; show the finished PRΛNA wordmark at rest. */
+    .hero__brand-letters,
+    .hero__brand-mark {
+      animation: none;
+    }
+
+    .hero__brand-letters {
+      opacity: 0.14;
+      transform: none;
+    }
+
+    .hero__brand-mark {
+      stroke-dashoffset: 0;
     }
   }
 

@@ -29,37 +29,63 @@ import Footer from '../components/Footer.astro';
       '(prefers-reduced-motion: reduce)'
     ).matches;
 
+    const EASE = [0.16, 1, 0.3, 1] as const;
+
     if (!prefersReducedMotion) {
       // Hero entrance: staggered headline lines, then lede/actions, then marquee.
       animate(
         Array.from(document.querySelectorAll<Element>('.hero__line')),
         { opacity: [0, 1], transform: ['translateY(0.4em)', 'translateY(0)'] },
-        { duration: 0.9, delay: stagger(0.12, { startDelay: 0.2 }), easing: [0.16, 1, 0.3, 1] }
+        { duration: 0.9, delay: stagger(0.12, { startDelay: 0.2 }), easing: EASE }
       );
       animate(
         Array.from(document.querySelectorAll<Element>('.hero__foot')),
         { opacity: [0, 1], transform: ['translateY(1rem)', 'translateY(0)'] },
-        { duration: 0.8, delay: 0.7, easing: [0.16, 1, 0.3, 1] }
+        { duration: 0.8, delay: 0.7, easing: EASE }
       );
       animate(
         Array.from(document.querySelectorAll<Element>('.hero__marquee')),
         { opacity: [0, 1] },
-        { duration: 1, delay: 1, easing: [0.16, 1, 0.3, 1] }
+        { duration: 1, delay: 1, easing: EASE }
       );
 
-      // Scroll-driven reveals for everything else.
+      // Scroll-driven reveals. The motion is matched to what's being revealed,
+      // not one uniform entrance for every section.
+      const fadeUp = {
+        keyframes: { opacity: [0, 1], transform: ['translateY(2rem)', 'translateY(0)'] },
+        options: { duration: 0.8, easing: EASE },
+      };
+      const slideFrom = (dir: -1 | 1) => ({
+        keyframes: { opacity: [0, 1], transform: [`translateX(${dir * 2.5}rem)`, 'translateX(0)'] },
+        options: { duration: 0.95, easing: EASE },
+      });
+      const stepForward = {
+        keyframes: { opacity: [0, 1], transform: ['translateY(1.5rem) scale(0.96)', 'translateY(0) scale(1)'] },
+        options: { duration: 0.9, easing: EASE },
+      };
+      const wipeUp = {
+        keyframes: {
+          opacity: [0, 1],
+          transform: ['translateY(1rem)', 'translateY(0)'],
+          clipPath: ['inset(0 0 100% 0)', 'inset(0 0 0% 0)'],
+        },
+        options: { duration: 1, easing: EASE },
+      };
+
+      const pick = (el: Element) => {
+        if (el.matches('.program')) {
+          // Programs alternate sides on desktop; let the motion echo that.
+          const fromRight = Array.from(el.parentElement!.children).indexOf(el) % 2 === 1;
+          return slideFrom(fromRight ? 1 : -1);
+        }
+        if (el.matches('.coach')) return stepForward;
+        if (el.matches('.about__media')) return wipeUp;
+        return fadeUp;
+      };
+
       document.querySelectorAll<Element>('main section:not(#top) [data-reveal]').forEach((el) => {
-        inView(
-          el,
-          () => {
-            animate(
-              el,
-              { opacity: [0, 1], transform: ['translateY(2rem)', 'translateY(0)'] },
-              { duration: 0.8, easing: [0.16, 1, 0.3, 1] }
-            );
-          },
-          { margin: '0px 0px -10% 0px' }
-        );
+        const { keyframes, options } = pick(el);
+        inView(el, () => { animate(el, keyframes, options); }, { margin: '0px 0px -10% 0px' });
       });
     }
   </script>
