@@ -166,7 +166,7 @@ const coaches = [...new Set(schedule.flatMap((d) => d.classes.map((c) => c.coach
     display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--space-sm);
     padding-block: var(--space-sm); border-top: 1px solid color-mix(in oklch, var(--color-ink) 12%, transparent);
   }
-  .class-row__time { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.5rem, 3vw, 2.25rem); min-width: 4.5ch; }
+  .class-row__time { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.5rem, 3vw, 2.25rem); min-width: 4.5ch; }
   .class-row__name { font-weight: 800; font-size: var(--fs-title); text-transform: uppercase; }
   .class-row__meta { color: var(--color-muted); font-size: var(--fs-label); }
   .class-row__book { padding: 0.8em 1.4em; font-size: 0.8rem; }

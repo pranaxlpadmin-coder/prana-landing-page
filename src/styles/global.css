@@ -1,6 +1,9 @@
-@import '@fontsource-variable/fraunces/full.css';
-@import '@fontsource-variable/archivo';
-@import '@fontsource-variable/archivo/wght-italic.css';
+@import '@fontsource/anton/latin-400.css';
+@import '@fontsource/barlow/latin-400.css';
+@import '@fontsource/barlow/latin-500.css';
+@import '@fontsource/barlow/latin-600.css';
+@import '@fontsource/barlow/latin-700.css';
+@import '@fontsource/barlow/latin-800.css';
 
 :root {
   /* Color tokens — OKLCH. "The Ignition Line": near-black canvas, blanco como color principal, grises como apoyo. */
@@ -24,13 +27,13 @@
 
   /* Typography — high-contrast serif display (matches the engraved PRΛNA wordmark)
      paired on a contrast axis with a grotesque sans for body/UI. */
-  --font-display: 'Fraunces Variable', 'Times New Roman', serif;
-  --font-body: 'Archivo Variable', system-ui, sans-serif;
+  --font-display: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
+  --font-body: 'Barlow', system-ui, sans-serif;
 
   --fs-display: clamp(2.75rem, 5vw + 1.5rem, 6rem);
   --fs-headline: clamp(2rem, 3vw + 1rem, 3.5rem);
   --fs-title: clamp(1.25rem, 1vw + 1rem, 1.75rem);
-  --fs-body: clamp(1rem, 0.3vw + 0.9rem, 1.125rem);
+  --fs-body: clamp(1.0625rem, 0.3vw + 0.95rem, 1.1875rem);
   --fs-label: 0.875rem;
 
   /* Spacing */
@@ -99,11 +102,10 @@ body.nav-open {
 
 h1, h2, h3, h4 {
   font-family: var(--font-display);
-  font-weight: 600;
-  font-optical-sizing: auto;
-  font-variation-settings: 'opsz' 144, 'SOFT' 0, 'WONK' 0;
-  line-height: 1.06;
-  letter-spacing: -0.01em;
+  font-weight: 400; /* Anton solo tiene un peso */
+  line-height: 1.04;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
   margin: 0;
   text-wrap: balance;
 }
