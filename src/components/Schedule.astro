@@ -45,7 +45,7 @@ const h = c.horarios;
   .rotation { width: 100%; border-collapse: collapse; background: var(--color-bg); border-radius: 4px; }
   .rotation__caption { text-align: left; padding: 0 0 var(--space-xs); color: var(--color-muted); font-size: var(--fs-label); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; }
   .rotation th, .rotation td { text-align: left; padding: var(--space-sm) var(--space-sm); border-top: 1px solid color-mix(in oklch, var(--color-ink) 12%, transparent); }
-  .rotation th { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: 1.25rem; width: 40%; }
+  .rotation th { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: 1.25rem; width: 1%; white-space: nowrap; padding-right: var(--space-md); }
   .rotation td { font-weight: 700; }
   .schedule__note { margin-top: var(--space-md); color: var(--color-muted); font-size: var(--fs-label); max-width: none; }
   @media (min-width: 64rem) { .schedule__grid { grid-template-columns: 1fr 1.2fr; gap: var(--space-xl); } }
