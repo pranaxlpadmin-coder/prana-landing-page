@@ -1,0 +1,48 @@
+---
+import c from '../data/contenido.json';
+import { site } from '../data/site';
+
+// Días en que toca cada clase, tomados de la rotación semanal.
+const diasDe = (nombre: string) =>
+  Object.entries(c.horarios.rotacion_semanal)
+    .filter(([, clase]) => clase.startsWith(nombre))
+    .map(([dia]) => dia);
+---
+<section class="classes" id="clases">
+  <div class="container">
+    <h2 class="classes__heading" data-reveal>Nuestras clases.</h2>
+    <p class="prose classes__lede" data-reveal>
+      Todas duran {c.clases.duracion} y las dirige un coach.
+    </p>
+    <ul class="classes__grid">
+      {c.clases.lista.map((clase) => (
+        <li class="class-card" data-reveal>
+          <h3 class="class-card__name">{clase.nombre}</h3>
+          <p class="prose class-card__description">{clase.descripcion}</p>
+          <p class="class-card__days">
+            {diasDe(clase.nombre).map((d) => <span>{d}</span>)}
+          </p>
+        </li>
+      ))}
+    </ul>
+    <a href={site.instagramUrl} target="_blank" rel="noopener" class="btn btn-primary classes__cta">{c.cta.texto}</a>
+  </div>
+</section>
+<style>
+  .classes { padding-block: var(--space-2xl); }
+  .classes__heading { font-size: var(--fs-headline); margin-bottom: var(--space-sm); }
+  .classes__lede { color: var(--color-muted); font-size: var(--fs-title); margin-bottom: var(--space-lg); }
+  .classes__grid { list-style: none; margin: 0 0 var(--space-lg); padding: 0; display: grid; gap: var(--space-sm); }
+  .class-card {
+    display: flex; flex-direction: column; gap: var(--space-xs); padding: var(--space-md);
+    background: var(--color-surface); border: 1px solid color-mix(in oklch, var(--color-ink) 12%, transparent); border-radius: 4px;
+  }
+  .class-card__name { font-size: clamp(1.75rem, 3vw, 2.5rem); }
+  .class-card__description { color: var(--color-muted); flex: 1; }
+  .class-card__days { display: flex; flex-wrap: wrap; gap: var(--space-2xs); margin-top: var(--space-xs); }
+  .class-card__days span {
+    font-size: var(--fs-label); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+    padding: 0.35em 0.8em; border: 1px solid color-mix(in oklch, var(--color-ink) 30%, transparent); border-radius: 999px;
+  }
+  @media (min-width: 48rem) { .classes__grid { grid-template-columns: repeat(2, 1fr); } }
+</style>

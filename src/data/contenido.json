@@ -1,0 +1,221 @@
+{
+  "marca": {
+    "nombre": "PRANA Training Studio",
+    "subtitulo": "Hybrid Training · fuerza + acondicionamiento físico",
+    "lema": "Look strong. Feel strong. Be ready."
+  },
+  "cta": {
+    "texto": "Reserva tu clase muestra gratis",
+    "destino": "Link del perfil de Instagram (@pranaxl)"
+  },
+  "contacto": {
+    "instagram": "@pranaxl",
+    "direccion": "Paseo de los Alpes 31, Xalapa, Veracruz, C.P. 91193"
+  },
+  "que_es": "PRANA es un estudio de entrenamiento en Xalapa donde cada clase está guiada por un coach, con programación semanal del equipo, clases de 1 hora y una comunidad que te acompaña. Para mejorar tu salud o tu estética.",
+  "comparativo": [
+    [
+      "Rutina por tu cuenta",
+      "Un coach guía tu proceso"
+    ],
+    [
+      "Máquinas y acceso libre",
+      "Clases de 1 hora guiadas"
+    ],
+    [
+      "Improvisas qué entrenar",
+      "Programación semanal del equipo"
+    ],
+    [
+      "Entrenas solo",
+      "Comunidad que te acompaña"
+    ]
+  ],
+  "pasos": [
+    {
+      "n": 1,
+      "titulo": "Clase muestra gratis",
+      "texto": "Regístrate en el link del perfil de Instagram, prueba una clase sin costo y firma tu consentimiento informado."
+    },
+    {
+      "n": 2,
+      "titulo": "Entrena con tu coach",
+      "texto": "Clases guiadas de 1 hora."
+    },
+    {
+      "n": 3,
+      "titulo": "Elige tu plan",
+      "texto": "Base, Week Pass o Drop In."
+    },
+    {
+      "n": 4,
+      "titulo": "Reserva tu clase",
+      "texto": "Las reservas abren 24 horas antes y puedes cancelar sin penalización hasta 30 minutos antes."
+    }
+  ],
+  "clases": {
+    "lista": [
+      {
+        "nombre": "Hybrid Training",
+        "descripcion": "La clase insignia de PRANA, en una sesión de 1 hora: primero trabajas fuerza y luego acondicionamiento metabólico. Entrenas para tener un cuerpo fuerte, funcional y que se vea bien."
+      },
+      {
+        "nombre": "Upper Strength",
+        "descripcion": "Una sesión enfocada en la fuerza de tren superior: pecho, espalda, hombros y brazos. Trabajas empujes, jalones y movimientos de control con técnica guiada por tu coach. Te ayuda a ganar fuerza, mejorar tu postura y construir una base sólida para tener un tren superior fuerte y estético, con la funcionalidad para dominar movimientos como las dominadas y los push-ups."
+      },
+      {
+        "nombre": "Lower Strength",
+        "descripcion": "Una sesión enfocada en la fuerza de tren inferior: piernas, glúteos y core. Trabajas patrones básicos como sentadilla, bisagra de cadera y zancadas, con la progresión que necesites. Te ayuda a ganar fuerza, estabilidad y potencia para moverte mejor, y a construir un tren inferior fuerte y estético."
+      },
+      {
+        "nombre": "HYROX Engine",
+        "descripcion": "Una clase de acondicionamiento y resistencia inspirada en el formato HYROX: combinas carrera, ergómetros y estaciones funcionales. Mejoras tu motor aeróbico, tu capacidad de trabajo y tu mente bajo cansancio. No necesitas ser competidor: es para cualquiera que quiera un entrenamiento intenso y medible."
+      }
+    ],
+    "duracion": "1 hora"
+  },
+  "horarios": {
+    "manana": "5:00 a 10:00 a.m.",
+    "tarde_noche": "5:00 a 9:00 p.m.",
+    "duracion_clase": "1 hora",
+    "rotacion_semanal": {
+      "Lunes": "Hybrid Training",
+      "Martes": "Upper Strength",
+      "Miércoles": "HYROX Engine",
+      "Jueves": "Upper Strength",
+      "Viernes": "Lower Strength",
+      "Sábado": "Hybrid Training (9:00 y 10:00 a.m.)"
+    }
+  },
+  "planes": [
+    {
+      "id": "base-1",
+      "nombre": "Base · 1 mes",
+      "precio_mxn": 900,
+      "nota": "Un mes de entrenamiento"
+    },
+    {
+      "id": "base-3",
+      "nombre": "Base · 3 meses",
+      "precio_mxn": 2500,
+      "nota": "Tres meses de entrenamiento"
+    },
+    {
+      "id": "base-6",
+      "nombre": "Base · 6 meses",
+      "precio_mxn": 4800,
+      "nota": "Seis meses de entrenamiento"
+    },
+    {
+      "id": "week-pass",
+      "nombre": "Week Pass",
+      "precio_mxn": 625,
+      "nota": "5 días hábiles ininterrumpidos"
+    },
+    {
+      "id": "drop-in",
+      "nombre": "Drop In",
+      "precio_mxn": 150,
+      "nota": "Una clase"
+    },
+    {
+      "id": "inscripcion",
+      "nombre": "Inscripción",
+      "precio_mxn": 400,
+      "nota": "Pago único, solo con plan Base"
+    },
+    {
+      "id": "clase-muestra",
+      "nombre": "Clase muestra",
+      "precio_mxn": 0,
+      "nota": "Gratis. Registro en el link del perfil de Instagram"
+    }
+  ],
+  "convenios": [
+    "Wellhub",
+    "TotalPass"
+  ],
+  "reservas": {
+    "apertura": "24 horas antes de la clase",
+    "cancelacion_sin_penalizacion": "hasta 30 minutos antes"
+  },
+  "pr_club": {
+    "nombre": "PR Club 2026",
+    "descripcion": "Ticket de retos con stickers. Cada reto lo verifica un coach; el ticket es personal e intransferible.",
+    "niveles": {
+      "Starter": [
+        "Training Buddy",
+        "Loyalty",
+        "2K Row Engine Test"
+      ],
+      "Challenger": [
+        "Strict Push-Up",
+        "5AM Club",
+        "PRANA Hike",
+        "5K Finisher"
+      ],
+      "Elite": [
+        "First Pull Up",
+        "HYROX Finisher",
+        "Unbroken"
+      ]
+    },
+    "stickers_total": 15,
+    "premios": [
+      {
+        "nombre": "Loyalty",
+        "detalle": "6 mensualidades consecutivas: 50% de descuento en el 7º mes (primeras 20 personas)."
+      },
+      {
+        "nombre": "Reward",
+        "detalle": "Completa los 4 retos Challenger y gana un premio de una marca aliada."
+      },
+      {
+        "nombre": "Elite",
+        "detalle": "Completa 1 reto Elite y gana merch de PRANA o un premio mayor de una marca aliada."
+      },
+      {
+        "nombre": "Premio mayor",
+        "detalle": "Las primeras 20 personas que llenen el ticket completo (15/15)."
+      }
+    ]
+  },
+  "faq": [
+    [
+      "¿Puedo probar antes de inscribirme?",
+      "Sí. La clase muestra es gratis y te registras en el link del perfil de Instagram."
+    ],
+    [
+      "¿Necesito experiencia?",
+      "No. Cada clase la guía un coach."
+    ],
+    [
+      "¿Cuánto dura una clase?",
+      "1 hora."
+    ],
+    [
+      "¿Cuándo son las clases?",
+      "De 5:00 a 10:00 a.m. y de 5:00 a 9:00 p.m."
+    ],
+    [
+      "¿Cuánto cuesta?",
+      "Base $900 al mes, $2,500 por 3 meses o $4,800 por 6 meses. Week Pass $625 y Drop In $150. Inscripción $400, pago único, solo con plan Base."
+    ],
+    [
+      "¿Puedo ir solo un día?",
+      "Sí, con Drop In ($150) o con Week Pass ($625) para 5 días hábiles seguidos."
+    ],
+    [
+      "¿Cómo reservo y cómo cancelo?",
+      "Las reservas abren 24 horas antes. Puedes cancelar sin penalización hasta 30 minutos antes."
+    ],
+    [
+      "¿Aceptan Wellhub o TotalPass?",
+      "Sí."
+    ],
+    [
+      "¿Dónde están?",
+      "Paseo de los Alpes 31, Xalapa, Veracruz."
+    ]
+  ]
+}

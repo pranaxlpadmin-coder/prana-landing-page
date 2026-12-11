@@ -1,15 +1,15 @@
 ---
 import { site } from '../data/site';
-// Dirección real de Prana Training Studio (Xalapa). Horarios provisionales — confirmar.
+// Dirección real de PRANA Training Studio (Xalapa). Horarios de clase según prana-landing-contenido.
 const mapsUrl =
   'https://www.google.com/maps/place/Prana+Training+Studio/@19.5196834,-96.8712626,17z/data=!3m1!4b1!4m6!3m5!1s0x85db33aa66db6a45:0x99631d56eac04e24!8m2!3d19.5196834!4d-96.8712626!16s%2Fg%2F11whr4n0v4';
 const instagramUrl = site.instagramUrl;
 const dmUrl = site.instagramDmUrl;
 
 const hours = [
-  { day: 'Lunes – Viernes', time: '6:00 – 21:00' },
-  { day: 'Sábado', time: '8:00 – 14:00' },
-  { day: 'Domingo', time: 'Piso abierto · 9:00 – 12:00' },
+  { day: 'Mañana', time: '5:00 – 10:00 a.m.' },
+  { day: 'Tarde y noche', time: '5:00 – 9:00 p.m.' },
+  { day: 'Sábado', time: '9:00 y 10:00 a.m.' },
 ];
 ---
 
@@ -38,7 +38,7 @@ const hours = [
         </dd>
       </div>
       <div>
-        <dt>Horario</dt>
+        <dt>Horario de clases</dt>
         <dd>
           <ul class="location__hours">
             {hours.map((h) => (

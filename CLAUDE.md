@@ -19,7 +19,8 @@ There is no lint step or test suite configured.
 
 - `src/pages/index.astro` — the only page; composes the section components and holds the inline **motion script** (hero entrance + per-section scroll reveals via `motion`'s `animate`/`inView`, gated on `prefers-reduced-motion`).
 - `src/layouts/Layout.astro` — `<html lang="es-MX">`, head/meta, and the synchronous `js-reveal` class toggle that hides `[data-reveal]` elements only when motion is enabled (content is visible by default — never gate visibility on a class transition).
-- `src/components/` — `Nav` (with mobile overlay menu), `Hero`, `AboutHyrox`, `Programs`, `Coaches`, `Location`, `CTA`, `Footer`, plus brand primitives `BrandMark.astro` (the Λ peak SVG) and `Wordmark.astro` (the PRΛNA lockup).
+- `src/data/contenido.json` — **fuente única del contenido** (marca, clases, horarios, planes, PR Club, FAQ). Los componentes lo leen; edítalo ahí. `src/data/site.ts` guarda Instagram y dirección.
+- `src/components/` — `Nav`, `Hero`, `QueEs`, `Clases`, `Schedule` (horarios por rotación semanal), `Pricing`, `FirstSession` (cómo empezar), `PRClub`, `FAQ`, `Location`, `CTA`, `Footer`, más `BrandMark` y `Wordmark`.
 - `src/styles/global.css` — all design tokens (OKLCH colors, type scale, spacing, motion, z-index) + base/element/button styles. Component styles live in each `.astro` file's scoped `<style>`.
 - `public/` — `favicon.svg` (Λ mark) and `signage-*.jpg` (real studio wall photos).
 - `resources/` — source brand assets and reference material (not served); see `oficial-image-sources-and-data.txt` for real address, IG, and Maps data.

@@ -2,10 +2,10 @@
 import Wordmark from './Wordmark.astro';
 
 const links = [
-  { href: '#clases', label: 'Horarios' },
-  { href: '#programs', label: 'Programas' },
-  { href: '#coaches', label: 'Coaches' },
+  { href: '#clases', label: 'Clases' },
+  { href: '#horarios', label: 'Horarios' },
   { href: '#precios', label: 'Precios' },
+  { href: '#pr-club', label: 'PR Club' },
   { href: '#location', label: 'Ubicación' },
 ];
 ---
@@ -22,7 +22,7 @@ const links = [
       ))}
     </nav>
 
-    <a href="#clases" class="btn btn-primary nav__cta">Reservar</a>
+    <a href="#join" class="btn btn-primary nav__cta">Clase gratis</a>
 
     <button
       type="button"
@@ -42,7 +42,7 @@ const links = [
       {links.map((link) => (
         <a href={link.href}>{link.label}</a>
       ))}
-      <a href="#clases" class="btn btn-primary nav__mobile-cta">Reservar clase</a>
+      <a href="#join" class="btn btn-primary nav__mobile-cta">Clase muestra gratis</a>
     </nav>
   </div>
 </header>

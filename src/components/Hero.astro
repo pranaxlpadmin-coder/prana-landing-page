@@ -1,4 +1,10 @@
 ---
+import c from '../data/contenido.json';
+import { site } from '../data/site';
+
+// Tres frases del lema, una por línea (la del medio va con contorno).
+const lema = c.marca.lema.split('. ').map((t) => t.replace(/\.$/, '') + '.');
+const nombres = c.clases.lista.map((x) => x.nombre.toUpperCase());
 ---
 
 <section class="hero" id="top">
@@ -25,26 +31,25 @@
 
   <div class="container hero__content">
     <h1 class="hero__title">
-      <span class="hero__line">CORRE.</span>
-      <span class="hero__line hero__line--accent">ENTRENA.</span>
-      <span class="hero__line">REPITE.</span>
+      <span class="hero__line">{lema[0]}</span>
+      <span class="hero__line hero__line--accent">{lema[1]}</span>
+      <span class="hero__line">{lema[2]}</span>
     </h1>
 
     <div class="hero__foot">
       <p class="hero__lede prose">
-        Entrenamiento Hyrox en Xalapa. Tu primera sesión es gratis.
+        {c.marca.nombre} · {c.marca.subtitulo}. Xalapa, Veracruz.
       </p>
       <div class="hero__actions">
-        <a href="#clases" class="btn btn-primary">Reservar clase</a>
-        <a href="#location" class="btn btn-ghost">Ver estudio</a>
+        <a href={site.instagramUrl} target="_blank" rel="noopener" class="btn btn-primary">{c.cta.texto}</a>
+        <a href="#clases" class="btn btn-ghost">Ver clases</a>
       </div>
     </div>
   </div>
 
   <div class="hero__marquee" aria-hidden="true">
     <div class="hero__marquee-track">
-      <span>SKI ERG</span><span>SLED PUSH</span><span>SLED PULL</span><span>BURPEE BROAD JUMPS</span><span>ROW</span><span>FARMERS CARRY</span><span>SANDBAG LUNGES</span><span>WALL BALLS</span>
-      <span>SKI ERG</span><span>SLED PUSH</span><span>SLED PULL</span><span>BURPEE BROAD JUMPS</span><span>ROW</span><span>FARMERS CARRY</span><span>SANDBAG LUNGES</span><span>WALL BALLS</span>
+      {[0, 1, 2, 3].map(() => nombres.map((n) => <span>{n}</span>))}
     </div>
   </div>
 </section>

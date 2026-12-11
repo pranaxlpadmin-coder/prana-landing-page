@@ -1,19 +1,15 @@
 ---
-// Reduce la fricción de la primera visita: qué pasa exactamente al llegar.
-const steps = [
-  { title: 'Escríbenos', text: 'Por Instagram (@pranaxl) eliges día y hora. Respondemos tu mensaje directo.' },
-  { title: 'Llega y conoce a tu coach', text: 'Te recibe un coach, te explica el formato y adapta la sesión a tu nivel.' },
-  { title: 'Entrena una sesión real', text: 'Corres, empujas, cargas. Sin experiencia previa y a tu ritmo. Al final, tú decides si regresas.' },
-];
+import c from '../data/contenido.json';
 ---
-<section class="first" id="primera-sesion">
+<section class="first" id="como-empezar">
   <div class="container">
-    <h2 class="first__heading" data-reveal>Así es tu primera sesión.</h2>
+    <h2 class="first__heading" data-reveal>Cómo empezar.</h2>
     <ol class="first__steps">
-      {steps.map((step) => (
+      {c.pasos.map((paso) => (
         <li class="first__step" data-reveal>
-          <h3 class="first__title">{step.title}</h3>
-          <p class="prose first__text">{step.text}</p>
+          <span class="first__n" aria-hidden="true">{paso.n}</span>
+          <h3 class="first__title">{paso.titulo}</h3>
+          <p class="prose first__text">{paso.texto}</p>
         </li>
       ))}
     </ol>
@@ -21,12 +17,12 @@ const steps = [
 </section>
 <style>
   .first { padding-block: var(--space-2xl); }
-  .first__heading { font-size: var(--fs-headline); max-width: 16ch; margin-bottom: var(--space-xl); }
-  .first__steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-lg); counter-reset: step; }
+  .first__heading { font-size: var(--fs-headline); margin-bottom: var(--space-xl); }
+  .first__steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-lg); }
   .first__step { padding-top: var(--space-sm); border-top: 1px solid color-mix(in oklch, var(--color-primary) 55%, transparent); }
-  .first__title { font-size: clamp(1.4rem, 2vw, 2rem); margin-bottom: var(--space-2xs); }
+  .first__n { font-family: var(--font-display); font-size: 2.5rem; line-height: 1; color: var(--color-accent-bright); }
+  .first__title { font-size: clamp(1.4rem, 2vw, 2rem); margin: var(--space-2xs) 0; }
   .first__text { color: var(--color-muted); max-width: 36ch; }
-  @media (min-width: 48rem) {
-    .first__steps { grid-template-columns: repeat(3, 1fr); gap: var(--space-md); }
-  }
+  @media (min-width: 48rem) { .first__steps { grid-template-columns: repeat(2, 1fr); gap: var(--space-lg) var(--space-md); } }
+  @media (min-width: 64rem) { .first__steps { grid-template-columns: repeat(4, 1fr); } }
 </style>
