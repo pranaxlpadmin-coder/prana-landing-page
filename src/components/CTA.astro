@@ -35,10 +35,6 @@ const leadsEndpoint = import.meta.env.PUBLIC_LEADS_ENDPOINT ?? '';
         <input name="email" type="email" autocomplete="email" inputmode="email" required maxlength="120" />
       </label>
       <label class="field">
-        <span>Teléfono</span>
-        <input name="telefono" type="tel" autocomplete="tel" inputmode="tel" required minlength="10" maxlength="20" />
-      </label>
-      <label class="field">
         <span>Clase que te interesa</span>
         <select name="clase" data-clase-select>
           <option value="">Aún no sé, recomiéndenme</option>
@@ -90,13 +86,12 @@ const leadsEndpoint = import.meta.env.PUBLIC_LEADS_ENDPOINT ?? '';
       const data = new FormData(form);
       const nombre = String(data.get('nombre')).trim();
       const email = String(data.get('email')).trim().toLowerCase();
-      const telefono = String(data.get('telefono')).trim();
       const clase = String(data.get('clase') || '');
 
       const mensaje =
         `Hola Prana, soy ${nombre}. Quiero mi clase muestra` +
         (clase ? `: ${clase}.` : ' (¿qué clase me recomiendan?).') +
-        ` Mi correo: ${email}. Mi teléfono: ${telefono}.`;
+        ` Mi correo: ${email}.`;
 
       // Instagram no permite prellenar el mensaje: lo copiamos para que lo pegues en el chat.
       // Se abre el DM primero (síncrono) para que el navegador no lo bloquee como ventana emergente.
@@ -114,7 +109,7 @@ const leadsEndpoint = import.meta.env.PUBLIC_LEADS_ENDPOINT ?? '';
         fetch(endpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ nombre, email, telefono, clase, origen }),
+          body: JSON.stringify({ nombre, email, clase, origen }),
           keepalive: true,
         }).catch(() => {});
       }
@@ -123,7 +118,7 @@ const leadsEndpoint = import.meta.env.PUBLIC_LEADS_ENDPOINT ?? '';
         ? 'Tu navegador bloqueó Instagram. Usa el botón "Escríbenos por Instagram".'
         : copied
           ? 'Listo. Copiamos tu mensaje: pégalo en el chat de @pranaxl para confirmar tu lugar.'
-          : 'Se abrió Instagram. Escríbenos tu nombre, la clase y tu teléfono para confirmar tu lugar.';
+          : 'Se abrió Instagram. Escríbenos tu nombre y la clase para confirmar tu lugar.';
     });
   }
 </script>
