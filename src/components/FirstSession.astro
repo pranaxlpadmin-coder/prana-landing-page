@@ -1,0 +1,32 @@
+---
+// Reduce la fricción de la primera visita: qué pasa exactamente al llegar.
+const steps = [
+  { title: 'Escríbenos', text: 'Por WhatsApp eliges día y hora. Respondemos personalmente.' },
+  { title: 'Llega y conoce a tu coach', text: 'Te recibe un coach, te explica el formato y adapta la sesión a tu nivel.' },
+  { title: 'Entrena una sesión real', text: 'Corres, empujas, cargas. Sin experiencia previa y a tu ritmo. Al final, tú decides si regresas.' },
+];
+---
+<section class="first" id="primera-sesion">
+  <div class="container">
+    <h2 class="first__heading" data-reveal>Así es tu primera sesión.</h2>
+    <ol class="first__steps">
+      {steps.map((step) => (
+        <li class="first__step" data-reveal>
+          <h3 class="first__title">{step.title}</h3>
+          <p class="prose first__text">{step.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+<style>
+  .first { padding-block: var(--space-2xl); }
+  .first__heading { font-size: var(--fs-headline); max-width: 16ch; margin-bottom: var(--space-xl); }
+  .first__steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-lg); counter-reset: step; }
+  .first__step { padding-top: var(--space-sm); border-top: 1px solid color-mix(in oklch, var(--color-primary) 55%, transparent); }
+  .first__title { font-size: clamp(1.4rem, 2vw, 2rem); margin-bottom: var(--space-2xs); }
+  .first__text { color: var(--color-muted); max-width: 36ch; }
+  @media (min-width: 48rem) {
+    .first__steps { grid-template-columns: repeat(3, 1fr); gap: var(--space-md); }
+  }
+</style>

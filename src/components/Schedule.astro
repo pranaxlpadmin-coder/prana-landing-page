@@ -1,0 +1,182 @@
+---
+import { schedule } from '../data/classes';
+
+const programs = [...new Set(schedule.flatMap((d) => d.classes.map((c) => c.program)))];
+const coaches = [...new Set(schedule.flatMap((d) => d.classes.map((c) => c.coach)))];
+---
+<section class="schedule" id="clases" data-schedule>
+  <div class="container">
+    <h2 class="schedule__heading" data-reveal>Horarios.</h2>
+    <p class="prose schedule__lede" data-reveal>
+      Elige el día, filtra por coach o programa y reserva. Tu primera sesión es gratis.
+    </p>
+
+    <div class="schedule__card" data-reveal>
+      <div class="schedule__filters">
+        <label class="schedule__filter">
+          <span class="sr-only">Coach</span>
+          <select data-filter="coach" aria-label="Filtrar por coach">
+            <option value="">Coach</option>
+            {coaches.map((c) => <option value={c}>{c}</option>)}
+          </select>
+        </label>
+        <label class="schedule__filter">
+          <span class="sr-only">Programa</span>
+          <select data-filter="program" aria-label="Filtrar por programa">
+            <option value="">Programa</option>
+            {programs.map((p) => <option value={p}>{p}</option>)}
+          </select>
+        </label>
+        <button type="button" class="schedule__share" data-share>Compartir</button>
+      </div>
+
+      <div class="schedule__strip" role="group" aria-label="Día" data-strip></div>
+
+      {schedule.map((d) => (
+        <ul class="schedule__list" data-panel={d.key} aria-label={`Clases del ${d.label}`}>
+          <li class="schedule__daylabel">{d.label}</li>
+          {d.classes.map((c) => (
+            <li class="class-row" data-coach={c.coach} data-program={c.program}>
+              <time class="class-row__time" datetime={c.time}>{c.time}</time>
+              <div class="class-row__info">
+                <p class="class-row__name">{c.program}</p>
+                <p class="class-row__meta">con {c.coach} · {c.spots} lugares</p>
+              </div>
+              <a
+                class="btn btn-primary class-row__book"
+                href="#join"
+                data-clase={`${d.label} ${c.time} · ${c.program}`}
+                aria-label={`Reservar ${c.program} el ${d.label} a las ${c.time}`}
+              >Reservar</a>
+            </li>
+          ))}
+        </ul>
+      ))}
+      <p class="schedule__empty" data-empty hidden>No hay clases con estos filtros este día.</p>
+      <p class="schedule__status" role="status" aria-live="polite" data-status></p>
+    </div>
+    <p class="schedule__note">Horario de muestra · te confirmamos tu lugar por WhatsApp.</p>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-schedule]');
+  if (root) {
+    root.classList.add('schedule--js');
+    const strip = root.querySelector<HTMLElement>('[data-strip]')!;
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-panel]'));
+    const empty = root.querySelector<HTMLElement>('[data-empty]')!;
+    const status = root.querySelector<HTMLElement>('[data-status]')!;
+    const filters = Array.from(root.querySelectorAll<HTMLSelectElement>('[data-filter]'));
+    const keys = ['dom', 'lun', 'mar', 'mie', 'jue', 'vie', 'sab'];
+    let current = keys[new Date().getDay()];
+
+    const render = () => {
+      const f = Object.fromEntries(filters.map((s) => [s.dataset.filter!, s.value]));
+      let visible = 0;
+      panels.forEach((p) => {
+        const isCurrent = p.dataset.panel === current;
+        p.hidden = !isCurrent;
+        if (!isCurrent) return;
+        p.querySelectorAll<HTMLElement>('.class-row').forEach((row) => {
+          const ok =
+            (!f.coach || row.dataset.coach === f.coach) &&
+            (!f.program || row.dataset.program === f.program);
+          row.hidden = !ok;
+          if (ok) visible++;
+        });
+      });
+      empty.hidden = visible > 0;
+      strip.querySelectorAll<HTMLButtonElement>('button').forEach((b) =>
+        b.setAttribute('aria-pressed', String(b.dataset.key === current))
+      );
+    };
+
+    // Tira de 7 días con fecha real, empezando hoy.
+    const wd = new Intl.DateTimeFormat('es-MX', { weekday: 'short' });
+    const md = new Intl.DateTimeFormat('es-MX', { day: 'numeric', month: 'short' });
+    const full = new Intl.DateTimeFormat('es-MX', { weekday: 'long', day: 'numeric', month: 'long' });
+    for (let i = 0; i < 7; i++) {
+      const d = new Date();
+      d.setDate(d.getDate() + i);
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'schedule__chip';
+      b.dataset.key = keys[d.getDay()];
+      b.setAttribute('aria-pressed', 'false');
+      b.setAttribute('aria-label', full.format(d));
+      b.innerHTML = `<small>${md.format(d).replace('.', '')}</small><strong>${i === 0 ? 'Hoy' : wd.format(d).replace('.', '')}</strong>`;
+      b.addEventListener('click', () => { current = b.dataset.key!; render(); });
+      strip.appendChild(b);
+    }
+    filters.forEach((s) => s.addEventListener('change', render));
+
+    root.querySelector('[data-share]')?.addEventListener('click', async () => {
+      const url = `${location.origin}${location.pathname}#clases`;
+      try {
+        if (navigator.share) await navigator.share({ title: 'Horarios · Prana Training Studio', url });
+        else { await navigator.clipboard.writeText(url); status.textContent = 'Enlace copiado.'; }
+      } catch { /* el usuario canceló */ }
+    });
+    render();
+  }
+</script>
+
+<style>
+  .schedule { padding-block: var(--space-2xl); background: var(--color-surface); }
+  .schedule__heading { font-size: var(--fs-headline); margin-bottom: var(--space-sm); }
+  .schedule__lede { color: var(--color-muted); font-size: var(--fs-title); margin-bottom: var(--space-lg); max-width: 44ch; }
+  .schedule__card {
+    background: var(--color-bg); padding: var(--space-md); border-radius: 4px;
+    border: 1px solid color-mix(in oklch, var(--color-ink) 12%, transparent); max-width: 56rem;
+  }
+  .schedule__filters { display: flex; flex-wrap: wrap; gap: var(--space-2xs); margin-bottom: var(--space-sm); }
+  .schedule__filter select, .schedule__share {
+    min-height: 2.75rem; padding: 0 1rem; font: 600 0.9rem var(--font-body); color: var(--color-ink);
+    background: var(--color-surface); border: 1px solid color-mix(in oklch, var(--color-ink) 22%, transparent);
+    border-radius: 6px; cursor: pointer;
+  }
+  .schedule__share { margin-left: auto; background: transparent; }
+  .schedule__share:hover, .schedule__filter select:hover { border-color: var(--color-ink); }
+  .schedule__strip {
+    display: flex; gap: var(--space-2xs); overflow-x: auto; padding-bottom: var(--space-2xs);
+    margin-bottom: var(--space-sm); scroll-snap-type: x proximity;
+  }
+  .schedule__chip {
+    flex: 0 0 auto; min-width: 4.25rem; min-height: 3.5rem; display: grid; place-items: center; gap: 0.1rem;
+    padding: 0.4rem 0.8rem; cursor: pointer; scroll-snap-align: start; color: var(--color-ink);
+    background: transparent; border: 1px solid color-mix(in oklch, var(--color-ink) 18%, transparent); border-radius: 8px;
+    font-family: var(--font-body);
+    transition: background-color var(--duration-fast) var(--ease-out-quart), color var(--duration-fast) var(--ease-out-quart);
+  }
+  .schedule__chip small { font-size: 0.7rem; color: var(--color-muted); text-transform: capitalize; }
+  .schedule__chip strong { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  .schedule__chip:hover { border-color: var(--color-ink); }
+  .schedule__chip[aria-pressed='true'] { background: var(--color-primary); color: var(--color-bg); border-color: var(--color-primary); }
+  .schedule__chip[aria-pressed='true'] small { color: color-mix(in oklch, var(--color-bg) 70%, transparent); }
+  .schedule__list { list-style: none; margin: 0; padding: 0; }
+  .schedule__list[hidden], .class-row[hidden] { display: none; }
+  .schedule__daylabel { padding-block: var(--space-2xs); color: var(--color-muted); font-size: var(--fs-label); text-transform: uppercase; letter-spacing: 0.06em; }
+  /* Sin JS: todos los días apilados y sin filtros. */
+  .schedule:not(.schedule--js) .schedule__filters,
+  .schedule:not(.schedule--js) .schedule__strip { display: none; }
+  .schedule:not(.schedule--js) .schedule__list { margin-bottom: var(--space-md); }
+  .schedule--js .schedule__daylabel { display: none; }
+  .class-row {
+    display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--space-sm);
+    padding-block: var(--space-sm); border-top: 1px solid color-mix(in oklch, var(--color-ink) 12%, transparent);
+  }
+  .class-row__time { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.5rem, 3vw, 2.25rem); min-width: 4.5ch; }
+  .class-row__name { font-weight: 800; font-size: var(--fs-title); text-transform: uppercase; }
+  .class-row__meta { color: var(--color-muted); font-size: var(--fs-label); }
+  .class-row__book { padding: 0.8em 1.4em; font-size: 0.8rem; }
+  .schedule__empty { padding-block: var(--space-md); text-align: center; color: var(--color-muted); }
+  .schedule__empty[hidden] { display: none; }
+  .schedule__status { min-height: 1.2em; font-size: var(--fs-label); color: var(--color-muted); }
+  .schedule__note { margin-top: var(--space-sm); color: var(--color-muted); font-size: var(--fs-label); }
+  @media (max-width: 30rem) {
+    .schedule__card { padding: var(--space-sm); }
+    .class-row { grid-template-columns: auto 1fr; }
+    .class-row__book { grid-column: 1 / -1; justify-content: center; }
+  }
+</style>

@@ -1,22 +1,128 @@
 ---
+import { schedule } from '../data/classes';
+import { site } from '../data/site';
+
+// Si defines PUBLIC_LEADS_ENDPOINT (URL de la función que guarda prospectos), el formulario
+// guarda el lead ahí además de abrir WhatsApp. Sin endpoint, solo abre WhatsApp.
+const leadsEndpoint = import.meta.env.PUBLIC_LEADS_ENDPOINT ?? '';
 ---
 
-<section class="cta" id="join">
+<section class="cta" id="join" data-cta data-endpoint={leadsEndpoint} data-wa={site.whatsappUrl.split('?')[0]}>
   <div class="container cta__inner">
-    <h2 class="cta__heading" data-reveal>
-      Tu primera sesión<br />va por nuestra cuenta.
-    </h2>
-    <p class="cta__lede prose" data-reveal>
-      Sin cuestionarios ni discurso de ventas — solo llega, conoce a un
-      coach y prueba una sesión real de Prana. Trae agua. Trae a alguien
-      si eso te ayuda.
-    </p>
-    <div class="cta__actions" data-reveal>
-      <a href="https://wa.me/520000000000" target="_blank" rel="noopener" class="btn cta__btn-primary">Escríbenos por WhatsApp</a>
-      <a href="https://www.instagram.com/pranaxl/" target="_blank" rel="noopener" class="btn cta__btn-ghost">@pranaxl</a>
+    <div class="cta__copy">
+      <h2 class="cta__heading" data-reveal>
+        Tu primera sesión<br />va por nuestra cuenta.
+      </h2>
+      <p class="cta__lede prose" data-reveal>
+        Sin cuestionarios ni discurso de ventas — déjanos tus datos, elige una clase
+        y te confirmamos por WhatsApp. Trae agua. Trae a alguien si eso te ayuda.
+      </p>
+      <div class="cta__actions" data-reveal>
+        <a href={site.whatsappUrl} target="_blank" rel="noopener" class="btn cta__btn-ghost">Prefiero escribir por WhatsApp</a>
+        <a href={site.instagramUrl} target="_blank" rel="noopener" class="btn cta__btn-ghost">@pranaxl</a>
+      </div>
     </div>
+
+    <form class="cta__form" novalidate data-form data-reveal>
+      <h3 class="cta__form-title">Reserva tu clase muestra</h3>
+
+      <label class="field">
+        <span>Nombre</span>
+        <input name="nombre" type="text" autocomplete="name" required minlength="2" maxlength="80" />
+      </label>
+      <label class="field">
+        <span>Correo</span>
+        <input name="email" type="email" autocomplete="email" inputmode="email" required maxlength="120" />
+      </label>
+      <label class="field">
+        <span>Teléfono / WhatsApp</span>
+        <input name="telefono" type="tel" autocomplete="tel" inputmode="tel" required minlength="10" maxlength="20" />
+      </label>
+      <label class="field">
+        <span>Clase que te interesa</span>
+        <select name="clase" data-clase-select>
+          <option value="">Aún no sé, recomiéndenme</option>
+          {schedule.map((d) => (
+            <optgroup label={d.label}>
+              {d.classes.map((c) => (
+                <option value={`${d.label} ${c.time} · ${c.program}`}>{c.time} · {c.program}</option>
+              ))}
+            </optgroup>
+          ))}
+        </select>
+      </label>
+
+      <button type="submit" class="btn cta__submit">Reservar y confirmar por WhatsApp</button>
+      <p class="cta__status" role="status" aria-live="polite" data-status></p>
+      <p class="cta__privacy">Usamos tus datos solo para contactarte sobre tu clase muestra. Una clase muestra por correo.</p>
+    </form>
   </div>
 </section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-cta]');
+  const form = root?.querySelector<HTMLFormElement>('[data-form]');
+  const status = root?.querySelector<HTMLElement>('[data-status]');
+  const select = root?.querySelector<HTMLSelectElement>('[data-clase-select]');
+
+  // UTM: se guardan en la primera visita para no perderlos al navegar dentro de la página.
+  const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+  const params = new URLSearchParams(window.location.search);
+  UTM_KEYS.forEach((k) => {
+    const v = params.get(k);
+    if (v) sessionStorage.setItem(k, v.slice(0, 100));
+  });
+
+  // Los botones "Reservar" del horario rellenan la clase y llevan al formulario.
+  document.addEventListener('click', (e) => {
+    const link = (e.target as Element).closest<HTMLElement>('[data-clase]');
+    if (link && select) select.value = link.dataset.clase ?? '';
+  });
+
+  if (root && form && status) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      status.textContent = '';
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      const data = new FormData(form);
+      const nombre = String(data.get('nombre')).trim();
+      const email = String(data.get('email')).trim().toLowerCase();
+      const telefono = String(data.get('telefono')).trim();
+      const clase = String(data.get('clase') || '');
+
+      const mensaje =
+        `Hola Prana, soy ${nombre}. Quiero mi clase muestra` +
+        (clase ? `: ${clase}.` : ' (¿qué clase me recomiendan?).') +
+        ` Mi correo: ${email}. Mi teléfono: ${telefono}.`;
+      const waUrl = `${root.dataset.wa}?text=${encodeURIComponent(mensaje)}`;
+
+      // Abrir WhatsApp primero (síncrono) para que el navegador no lo bloquee como ventana emergente.
+      const opened = window.open(waUrl, '_blank', 'noopener');
+
+      const endpoint = root.dataset.endpoint;
+      if (endpoint) {
+        const origen: Record<string, string> = {};
+        UTM_KEYS.forEach((k) => {
+          const v = sessionStorage.getItem(k);
+          if (v) origen[k] = v;
+        });
+        fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ nombre, email, telefono, clase, origen }),
+          keepalive: true,
+        }).catch(() => {});
+      }
+
+      status.textContent = opened
+        ? 'Listo. Se abrió WhatsApp: envía el mensaje para confirmar tu lugar.'
+        : 'Tu navegador bloqueó WhatsApp. Usa el botón "Prefiero escribir por WhatsApp".';
+    });
+  }
+</script>
 
 <style>
   .cta {
@@ -24,71 +130,45 @@
     color: var(--color-bg);
     padding-block: var(--space-2xl);
   }
-
-  .cta__inner {
-    max-width: 44rem;
+  .cta__inner { display: grid; gap: var(--space-xl); align-items: start; }
+  @media (min-width: 64rem) {
+    .cta__inner { grid-template-columns: 1.1fr 1fr; gap: var(--space-2xl); }
   }
+  .cta__heading { font-size: var(--fs-display); text-transform: uppercase; margin-bottom: var(--space-md); color: var(--color-bg); }
+  .cta__lede { font-size: var(--fs-title); color: color-mix(in oklch, var(--color-bg) 80%, transparent); margin-bottom: var(--space-lg); }
+  .cta__actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
 
-  .cta__heading {
-    font-size: var(--fs-display);
-    text-transform: uppercase;
-    margin-bottom: var(--space-md);
-    color: var(--color-bg);
-  }
-
-  .cta__lede {
-    font-size: var(--fs-title);
-    color: color-mix(in oklch, var(--color-bg) 80%, transparent);
-    margin-bottom: var(--space-lg);
-  }
-
-  .cta__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-sm);
-  }
-
-  .cta__btn-primary,
   .cta__btn-ghost {
     font-family: var(--font-display);
-    font-weight: 700;
-    font-size: var(--fs-label);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    text-decoration: none;
-    padding: 1.05em 2.2em;
-    border: 2px solid transparent;
-    border-radius: 2px;
-    transition: background-color var(--duration-fast) var(--ease-out-quart),
-      color var(--duration-fast) var(--ease-out-quart),
-      border-color var(--duration-fast) var(--ease-out-quart),
-      transform var(--duration-fast) var(--ease-out-quart);
+    font-weight: 700; font-size: var(--fs-label); letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none;
+    padding: 1em 1.8em; background: transparent; color: var(--color-bg);
+    border: 2px solid color-mix(in oklch, var(--color-bg) 40%, transparent); border-radius: 2px;
+    transition: border-color var(--duration-fast) var(--ease-out-quart), background-color var(--duration-fast) var(--ease-out-quart);
   }
-
-  .cta__btn-primary:active,
-  .cta__btn-ghost:active {
-    transform: translateY(1px);
-  }
-
-  .cta__btn-primary {
-    background: var(--color-bg);
-    color: var(--color-primary);
-  }
-
-  .cta__btn-primary:hover,
-  .cta__btn-primary:focus-visible {
-    background: var(--color-surface);
-  }
-
-  .cta__btn-ghost {
-    background: transparent;
-    color: var(--color-bg);
-    border-color: color-mix(in oklch, var(--color-bg) 40%, transparent);
-  }
-
   .cta__btn-ghost:hover,
   .cta__btn-ghost:focus-visible {
     border-color: var(--color-bg);
-    background: color-mix(in oklch, var(--color-bg) 12%, transparent);
+    background: color-mix(in oklch, var(--color-bg) 10%, transparent);
   }
+
+  .cta__form {
+    display: grid; gap: var(--space-sm);
+    background: var(--color-bg); color: var(--color-ink);
+    padding: var(--space-md); border-radius: 2px;
+  }
+  .cta__form-title { font-size: clamp(1.4rem, 2vw, 2rem); }
+  .field { display: grid; gap: var(--space-3xs); }
+  .field span { font-size: var(--fs-label); font-weight: 700; color: var(--color-muted); }
+  .field input, .field select {
+    width: 100%; min-height: 3rem; padding: 0.7em 0.9em;
+    font: inherit; font-size: 1rem; /* 16px evita el zoom automático en iOS */
+    color: var(--color-ink); background: var(--color-surface);
+    border: 1.5px solid color-mix(in oklch, var(--color-ink) 25%, transparent); border-radius: 2px;
+  }
+  .field input:focus-visible, .field select:focus-visible { border-color: var(--color-ink); }
+  .field input:user-invalid { border-color: oklch(0.7 0.18 25); }
+  .cta__submit { background: var(--color-primary); color: var(--color-bg); width: 100%; margin-top: var(--space-2xs); }
+  .cta__submit:hover, .cta__submit:focus-visible { background: var(--color-primary-deep); }
+  .cta__status { min-height: 1.5em; font-weight: 700; font-size: var(--fs-label); }
+  .cta__privacy { color: var(--color-muted); font-size: 0.8rem; }
 </style>

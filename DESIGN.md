@@ -5,6 +5,8 @@ description: Landing page for Prana, a Hyrox functional training center
 
 # Design System: Prana
 
+> **Actualización (dic 2026):** la paleta pasó a **negro, blanco y gris**, igual que la app. Los tokens de `global.css` ya no son lima/magenta/violeta; las secciones de abajo que los mencionan describen la versión anterior.
+
 ## 1. Overview
 
 **Creative North Star: "The Ignition Line"**

@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { site } from '../data/site';
 
 interface Props {
   title?: string;
@@ -10,6 +11,24 @@ const {
   title = 'Prana Training Studio — Entrenamiento Hyrox en Xalapa',
   description = 'Prana es un centro de entrenamiento funcional Hyrox en Xalapa. Intensidad de día de carrera en cada sesión: donde correr se junta con la fuerza.',
 } = Astro.props;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SportsActivityLocation',
+  name: site.name,
+  description,
+  url: site.url,
+  sameAs: [site.instagramUrl],
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.address.street,
+    addressLocality: site.address.locality,
+    addressRegion: site.address.region,
+    postalCode: site.address.postalCode,
+    addressCountry: site.address.country,
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng },
+};
 ---
 
 <!doctype html>
@@ -21,6 +40,15 @@ const {
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
     <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#0f0f0f" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL('/signage-lime.jpg', site.url).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <title>{title}</title>
     <script is:inline>
       // Synchronous, before paint: only hide [data-reveal] elements (for the
@@ -32,6 +60,7 @@ const {
     </script>
   </head>
   <body>
+    <a href="#main" class="skip-link">Saltar al contenido</a>
     <div class="ignition-rail" aria-hidden="true"><span></span></div>
     <slot />
 
@@ -61,7 +90,7 @@ const {
       // A note for the curious dev poking around in here.
       console.log(
         '%cΛ PRΛNA%c  TRAINING STUDIO\n%cEl reto de verdad está en el piso, no en la consola.\n¿Curioso/a? Trae esa misma actitud al gimnasio → https://instagram.com/pranaxl',
-        'color:#b3ee55;font-weight:700;font-size:14px;',
+        'color:#ffffff;font-weight:700;font-size:14px;',
         'color:#8a8a8a;font-weight:700;font-size:11px;letter-spacing:2px;',
         'color:#c9c9c9;font-size:12px;line-height:1.7;'
       );

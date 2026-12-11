@@ -6,17 +6,25 @@ import AboutHyrox from '../components/AboutHyrox.astro';
 import Programs from '../components/Programs.astro';
 import Coaches from '../components/Coaches.astro';
 import Location from '../components/Location.astro';
+import Schedule from '../components/Schedule.astro';
+import Pricing from '../components/Pricing.astro';
+import FirstSession from '../components/FirstSession.astro';
+import FAQ from '../components/FAQ.astro';
 import CTA from '../components/CTA.astro';
 import Footer from '../components/Footer.astro';
 ---
 
 <Layout>
   <Nav />
-  <main>
+  <main id="main">
     <Hero />
+    <Schedule />
     <AboutHyrox />
     <Programs />
     <Coaches />
+    <Pricing />
+    <FirstSession />
+    <FAQ />
     <Location />
     <CTA />
   </main>

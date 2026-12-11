@@ -1,0 +1,48 @@
+---
+// Respuestas a las dudas que frenan a quien nunca ha probado Hyrox.
+// Precios y horarios de clase: confirmar con el estudio antes de publicar datos específicos.
+const faqs = [
+  { q: '¿Necesito experiencia previa?', a: 'No. Cada sesión se adapta a tu nivel y un coach te guía en cada estación. Hay quien llega sin haber corrido nunca y quien viene a preparar el podio.' },
+  { q: '¿Qué es Hyrox y por qué entrenarlo?', a: 'Es una carrera de fitness: 8 tramos de 1 km, cada uno seguido de una estación funcional. En Prana entrenamos ese formato, mejorando tu cardio y tu fuerza al mismo tiempo.' },
+  { q: '¿Cómo reservo mi sesión gratis?', a: 'Escríbenos por WhatsApp, elige día y hora, y llega. No necesitas llenar cuestionarios ni dar tarjeta.' },
+  { q: '¿Qué llevo a mi primera sesión?', a: 'Ropa cómoda para moverte, tenis y agua. Puedes venir acompañada o acompañado si eso te da confianza.' },
+  { q: '¿Cuánto cuestan los planes?', a: 'Escríbenos por WhatsApp y te compartimos los planes vigentes después de tu primera sesión, sin presión.' },
+  { q: '¿Dónde están y en qué horario?', a: 'En P.º de los Alpes 31, Piso 3, Real del Bosque, Xalapa. Revisa los horarios en la sección Ubicación.' },
+];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+<section class="faq" id="faq">
+  <div class="container faq__grid">
+    <h2 class="faq__heading" data-reveal>Preguntas frecuentes.</h2>
+    <div class="faq__list" data-reveal>
+      {faqs.map((f) => (
+        <details class="faq__item">
+          <summary>{f.q}</summary>
+          <p class="prose">{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+</section>
+<style>
+  .faq { padding-block: var(--space-2xl); background: var(--color-surface); }
+  .faq__grid { display: grid; gap: var(--space-lg); }
+  .faq__heading { font-size: var(--fs-headline); max-width: 12ch; }
+  .faq__item { border-bottom: 1px solid color-mix(in oklch, var(--color-ink) 14%, transparent); }
+  .faq__item:first-child { border-top: 1px solid color-mix(in oklch, var(--color-ink) 14%, transparent); }
+  .faq__item summary {
+    cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center;
+    gap: var(--space-sm); padding-block: var(--space-sm); font-weight: 700; font-size: var(--fs-title);
+    min-height: 3rem;
+  }
+  .faq__item summary::-webkit-details-marker { display: none; }
+  .faq__item summary::after { content: '+'; color: var(--color-primary); font-size: 1.5em; line-height: 1; transition: transform var(--duration-fast) var(--ease-out-quart); }
+  .faq__item[open] summary::after { transform: rotate(45deg); }
+  .faq__item p { color: var(--color-muted); padding-bottom: var(--space-sm); max-width: 56ch; }
+  @media (min-width: 64rem) { .faq__grid { grid-template-columns: 1fr 2fr; gap: var(--space-2xl); } }
+</style>

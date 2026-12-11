@@ -2,9 +2,10 @@
 import Wordmark from './Wordmark.astro';
 
 const links = [
-  { href: '#hyrox', label: 'Qué es Hyrox' },
+  { href: '#clases', label: 'Horarios' },
   { href: '#programs', label: 'Programas' },
   { href: '#coaches', label: 'Coaches' },
+  { href: '#precios', label: 'Precios' },
   { href: '#location', label: 'Ubicación' },
 ];
 ---
@@ -21,7 +22,7 @@ const links = [
       ))}
     </nav>
 
-    <a href="#join" class="btn btn-primary nav__cta">Sesión gratis</a>
+    <a href="#clases" class="btn btn-primary nav__cta">Reservar</a>
 
     <button
       type="button"
@@ -41,7 +42,7 @@ const links = [
       {links.map((link) => (
         <a href={link.href}>{link.label}</a>
       ))}
-      <a href="#join" class="btn btn-primary nav__mobile-cta">Sesión gratis</a>
+      <a href="#clases" class="btn btn-primary nav__mobile-cta">Reservar clase</a>
     </nav>
   </div>
 </header>
