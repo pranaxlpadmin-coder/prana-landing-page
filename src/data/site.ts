@@ -1,12 +1,14 @@
-// Datos de contacto en un solo lugar. Reemplaza el número de WhatsApp (formato 52 + 10 dígitos).
-const WHATSAPP_NUMBER = '520000000000'; // TODO: número real de WhatsApp
-const WHATSAPP_MESSAGE = 'Hola Prana, quiero reservar mi sesión gratis.';
+// Datos de contacto en un solo lugar.
+const INSTAGRAM_USER = 'pranaxl';
 
 export const site = {
   name: 'Prana Training Studio',
   url: 'https://prana-xlp.com',
-  whatsappUrl: `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`,
-  instagramUrl: 'https://www.instagram.com/pranaxl/',
+  instagramUser: INSTAGRAM_USER,
+  instagramHandle: `@${INSTAGRAM_USER}`,
+  instagramUrl: `https://www.instagram.com/${INSTAGRAM_USER}/`,
+  // Abre el mensaje directo (DM) con la cuenta. Instagram no permite prellenar el texto.
+  instagramDmUrl: `https://ig.me/m/${INSTAGRAM_USER}`,
   address: {
     street: 'P.º de los Alpes 31, Piso 3',
     locality: 'Xalapa-Enríquez',
@@ -16,6 +18,3 @@ export const site = {
   },
   geo: { lat: 19.5196834, lng: -96.8712626 },
 };
-
-export const whatsappUrlFor = (message: string) =>
-  site.whatsappUrl.split('?')[0] + `?text=${encodeURIComponent(message)}`;

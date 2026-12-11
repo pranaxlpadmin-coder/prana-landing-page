@@ -3,11 +3,11 @@ import { schedule } from '../data/classes';
 import { site } from '../data/site';
 
 // Si defines PUBLIC_LEADS_ENDPOINT (URL de la función que guarda prospectos), el formulario
-// guarda el lead ahí además de abrir WhatsApp. Sin endpoint, solo abre WhatsApp.
+// guarda el lead ahí además de abrir Instagram. Sin endpoint, solo abre Instagram.
 const leadsEndpoint = import.meta.env.PUBLIC_LEADS_ENDPOINT ?? '';
 ---
 
-<section class="cta" id="join" data-cta data-endpoint={leadsEndpoint} data-wa={site.whatsappUrl.split('?')[0]}>
+<section class="cta" id="join" data-cta data-endpoint={leadsEndpoint} data-dm={site.instagramDmUrl}>
   <div class="container cta__inner">
     <div class="cta__copy">
       <h2 class="cta__heading" data-reveal>
@@ -15,11 +15,11 @@ const leadsEndpoint = import.meta.env.PUBLIC_LEADS_ENDPOINT ?? '';
       </h2>
       <p class="cta__lede prose" data-reveal>
         Sin cuestionarios ni discurso de ventas — déjanos tus datos, elige una clase
-        y te confirmamos por WhatsApp. Trae agua. Trae a alguien si eso te ayuda.
+        y te confirmamos por Instagram. Trae agua. Trae a alguien si eso te ayuda.
       </p>
       <div class="cta__actions" data-reveal>
-        <a href={site.whatsappUrl} target="_blank" rel="noopener" class="btn cta__btn-ghost">Prefiero escribir por WhatsApp</a>
-        <a href={site.instagramUrl} target="_blank" rel="noopener" class="btn cta__btn-ghost">@pranaxl</a>
+        <a href={site.instagramDmUrl} target="_blank" rel="noopener" class="btn cta__btn-ghost">Escríbenos por Instagram</a>
+        <a href={site.instagramUrl} target="_blank" rel="noopener" class="btn cta__btn-ghost">{site.instagramHandle}</a>
       </div>
     </div>
 
@@ -35,7 +35,7 @@ const leadsEndpoint = import.meta.env.PUBLIC_LEADS_ENDPOINT ?? '';
         <input name="email" type="email" autocomplete="email" inputmode="email" required maxlength="120" />
       </label>
       <label class="field">
-        <span>Teléfono / WhatsApp</span>
+        <span>Teléfono</span>
         <input name="telefono" type="tel" autocomplete="tel" inputmode="tel" required minlength="10" maxlength="20" />
       </label>
       <label class="field">
@@ -52,7 +52,7 @@ const leadsEndpoint = import.meta.env.PUBLIC_LEADS_ENDPOINT ?? '';
         </select>
       </label>
 
-      <button type="submit" class="btn cta__submit">Reservar y confirmar por WhatsApp</button>
+      <button type="submit" class="btn cta__submit">Reservar y confirmar por Instagram</button>
       <p class="cta__status" role="status" aria-live="polite" data-status></p>
       <p class="cta__privacy">Usamos tus datos solo para contactarte sobre tu clase muestra. Una clase muestra por correo.</p>
     </form>
@@ -80,7 +80,7 @@ const leadsEndpoint = import.meta.env.PUBLIC_LEADS_ENDPOINT ?? '';
   });
 
   if (root && form && status) {
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
       status.textContent = '';
       if (!form.checkValidity()) {
@@ -97,10 +97,12 @@ const leadsEndpoint = import.meta.env.PUBLIC_LEADS_ENDPOINT ?? '';
         `Hola Prana, soy ${nombre}. Quiero mi clase muestra` +
         (clase ? `: ${clase}.` : ' (¿qué clase me recomiendan?).') +
         ` Mi correo: ${email}. Mi teléfono: ${telefono}.`;
-      const waUrl = `${root.dataset.wa}?text=${encodeURIComponent(mensaje)}`;
 
-      // Abrir WhatsApp primero (síncrono) para que el navegador no lo bloquee como ventana emergente.
-      const opened = window.open(waUrl, '_blank', 'noopener');
+      // Instagram no permite prellenar el mensaje: lo copiamos para que lo pegues en el chat.
+      // Se abre el DM primero (síncrono) para que el navegador no lo bloquee como ventana emergente.
+      const opened = window.open(root.dataset.dm, '_blank', 'noopener');
+      let copied = false;
+      try { await navigator.clipboard.writeText(mensaje); copied = true; } catch { /* sin permiso */ }
 
       const endpoint = root.dataset.endpoint;
       if (endpoint) {
@@ -117,9 +119,11 @@ const leadsEndpoint = import.meta.env.PUBLIC_LEADS_ENDPOINT ?? '';
         }).catch(() => {});
       }
 
-      status.textContent = opened
-        ? 'Listo. Se abrió WhatsApp: envía el mensaje para confirmar tu lugar.'
-        : 'Tu navegador bloqueó WhatsApp. Usa el botón "Prefiero escribir por WhatsApp".';
+      status.textContent = !opened
+        ? 'Tu navegador bloqueó Instagram. Usa el botón "Escríbenos por Instagram".'
+        : copied
+          ? 'Listo. Copiamos tu mensaje: pégalo en el chat de @pranaxl para confirmar tu lugar.'
+          : 'Se abrió Instagram. Escríbenos tu nombre, la clase y tu teléfono para confirmar tu lugar.';
     });
   }
 </script>
