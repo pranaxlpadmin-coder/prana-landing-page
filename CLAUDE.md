@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project status
 
-Single-page **Astro** marketing site for Prana Training Studio (Hyrox gym in Xalapa, Veracruz). Static output, no backend, no tests yet. Content is in **Mexican Spanish**.
+Single-page **Astro** marketing site for PRANA Training Studio (coach-led Hybrid Training studio in Xalapa, Veracruz). Static output, no backend, no tests yet. Content is in **Mexican Spanish**.
 
 ## Commands
 
@@ -25,9 +25,9 @@ There is no lint step or test suite configured.
 - `public/` — `favicon.svg` (Λ mark) and `signage-*.jpg` (real studio wall photos).
 - `resources/` — source brand assets and reference material (not served); see `oficial-image-sources-and-data.txt` for real address, IG, and Maps data.
 
-Many photos are still Unsplash placeholders — real class/training shots from Instagram (@pranaxl) should replace them. WhatsApp number in `Location.astro`/`CTA.astro` is a placeholder.
+The hero and `QueEs` photos are still Unsplash placeholders; real studio shots (@pranaxl) should replace them. Contact is Instagram only (no WhatsApp, phone or form).
 
 ## Design Context
 
-- **PRODUCT.md**: strategic brief — Prana is a Hyrox functional training center; landing page register is `brand`; ~85% of customers are women, so the intense/hardcore brand personality must read as powerful and inclusive, not macho.
-- **DESIGN.md**: the live visual system — near-black canvas; **neon-lime lead** color with magenta + violet hints (the studio's real neon); **high-contrast serif (Fraunces) for statements + grotesque sans (Archivo) for UI**; the **Λ peak** brand device; choreographed scroll motion. Re-run `/impeccable document` after major visual changes to keep it current.
+- **PRODUCT.md**: strategic brief — coach-led Hybrid Training studio; the page's one goal is booking the free trial class; ~85% of customers are women, so the brand must read as strong and inclusive, not macho.
+- **DESIGN.md**: the live visual system — **black, white and gray only** (same as the app); **Anton for statements + Barlow for UI**; the **Λ peak** brand device; choreographed scroll motion. Re-run `/impeccable document` after major visual changes to keep it current.
