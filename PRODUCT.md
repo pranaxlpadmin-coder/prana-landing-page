@@ -6,29 +6,34 @@ brand
 
 ## Users
 
-The general public interested in a fitness lifestyle — people curious about or already drawn to functional training (Hyrox-style), ranging from newcomers exploring the sport to dedicated athletes looking for a serious training facility. **~85% of Prana's customers are women.** The intense/hardcore brand personality should read as powerful and energizing rather than masculine or "gym-bro" — strength and intensity framed as aspirational and inclusive, not aggressive macho posturing.
+People in Xalapa who want to get stronger, healthier or look better, from complete beginners to experienced athletes. **~85% of PRANA's members are women.** The brand must feel strong and energizing, never masculine or "gym-bro".
 
 ## Product Purpose
 
-Prana (prana-xlp.com) is the landing page for a Hyrox functional training center. Hyrox is a competitive functional fitness format combining running with functional workout stations. The page's primary goal is brand awareness and exploration — giving visitors a strong sense of what Prana is, the intensity of the training experience, and why they'd want to train there, with a path to learn more.
+prana-xlp.com is the landing page for PRANA Training Studio, a coach-led studio in Xalapa, Veracruz. Classes last one hour and are always guided by a coach, with weekly team programming. The flagship class is **Hybrid Training** (strength first, then metabolic conditioning), alongside Upper Strength, Lower Strength and HYROX Engine.
+
+The page's one job is to **get visitors to book a free trial class** (clase muestra gratis). For now booking happens through the link in the @pranaxl Instagram profile; there is no form, WhatsApp or phone on the page. Supporting goals: explain what PRANA is versus a traditional gym, and answer the practical questions (schedule, prices, how to start, location).
+
+All copy lives in `src/data/contenido.json`. Exact class times will later come from the PRANA app (live calendar and direct trial booking are planned for a later phase).
 
 ## Brand Personality
 
-Intense / hardcore — raw, high-energy, performance-driven, competitive athlete energy rather than soft wellness or boutique-gym polish. But intensity here means **powerful and energizing, not masculine**: given the predominantly female audience, the visual language should avoid gym-bro/macho cliches (camo, blood-and-grit imagery, hyper-masculine typography) while still feeling fierce, capable, and serious about performance. Style reference: theyardgym.com (referenced for tone/feel only — not to be copied).
+"Look strong. Feel strong. Be ready." Strong, direct and capable. Serious about training without being intimidating: a coach guides you, the community has your back, and it works whether your goal is health or aesthetics.
 
 ## Anti-references
 
-- Generic soft-wellness/boutique-studio aesthetics (pastel palettes, cream/sand minimalism, yoga-retreat vibes) — conflict with the intense/hardcore personality.
-- Generic corporate SaaS look (safe blue-and-white tech-startup aesthetic).
-- Macho/gym-bro fitness branding (camo, aggressive blood-red grit, hyper-masculine type) — conflicts with the predominantly female audience.
+- Soft wellness / boutique studio aesthetics (pastels, cream, yoga-retreat vibes).
+- Generic corporate SaaS look.
+- Macho fitness branding (camo, blood red, hyper-masculine imagery).
+- Open-gym "machines and free access" positioning: PRANA is the opposite.
 
 ## Design Principles
 
-- **Intensity over polish**: lean into raw, gritty, high-energy visual language rather than safe corporate-fitness or boutique-wellness defaults.
-- **Show the work**: communicate the training experience and atmosphere directly (imagery, motion, real environment) rather than abstract claims.
-- **Accessible to newcomers, credible to athletes**: the general public should feel invited in, while the look still reads as serious and competitive to those already in the sport.
-- **Clarity on what Hyrox/Prana is**: visitors unfamiliar with Hyrox should leave understanding what the format is and what training at Prana looks like.
+- **Clarity over spectacle:** a visitor should know in seconds what PRANA is, what it costs, when classes are and how to try one.
+- **Show the real studio:** real photos of the floor, coaches and members over stock imagery.
+- **Welcoming to newcomers, credible to athletes.**
+- **One CTA:** every path ends at the free trial class.
 
 ## Accessibility & Inclusion
 
-No specific requirements beyond general best practice (sufficient contrast, readable typography, reduced-motion support for any animation).
+General best practice: strong contrast (the monochrome palette helps), readable type sizes, full keyboard use of the mobile menu and FAQ, and reduced-motion support for every animation.

@@ -28,16 +28,19 @@ const { class: className } = Astro.props;
   }
 
   /* The Λ glyphs sit on the baseline and rise to cap height, reading as "A". */
-  .wordmark__mark {
-    width: 0.66em;
-    height: 0.7em;
+  /* BrandMark is a child component, so its <svg> doesn't get this file's scope:
+     reach it through :global() under the scoped .wordmark. */
+  .wordmark :global(.wordmark__mark) {
+    /* Rise to Anton's cap height; width follows the mark's 84:76 viewBox. */
+    width: 0.95em;
+    height: 0.86em;
     margin-inline: 0.05em 0.03em;
     transition:
       fill var(--duration-base) var(--ease-out-quart),
       filter var(--duration-base) var(--ease-out-quart);
   }
 
-  .wordmark__mark--a {
+  .wordmark :global(.wordmark__mark--a) {
     margin-inline: 0.03em 0;
   }
 </style>

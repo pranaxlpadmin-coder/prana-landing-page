@@ -167,8 +167,12 @@ const links = [
   }
 
   .nav__toggle {
+    /* Stay above the open overlay so the X can close it. */
+    position: relative;
+    z-index: calc(var(--z-overlay) + 1);
     display: grid;
     place-items: center;
+    place-content: center;
     gap: 0.3rem;
     width: 2.75rem;
     height: 2.75rem;
@@ -195,11 +199,11 @@ const links = [
   }
 
   .nav__toggle[aria-expanded='true'] .nav__toggle-bar:first-child {
-    transform: translateY(4px) rotate(45deg);
+    transform: translateY(calc((0.3rem + 2px) / 2)) rotate(45deg);
   }
 
   .nav__toggle[aria-expanded='true'] .nav__toggle-bar:last-child {
-    transform: translateY(-4px) rotate(-45deg);
+    transform: translateY(calc((0.3rem + 2px) / -2)) rotate(-45deg);
   }
 
   .nav__mobile {
@@ -239,14 +243,14 @@ const links = [
     text-transform: uppercase;
   }
 
-  .nav__mobile-links a {
+  .nav__mobile-links a:not(.btn) {
     text-decoration: none;
     color: var(--color-ink);
     transition: color var(--duration-fast) var(--ease-out-quart);
   }
 
-  .nav__mobile-links a:hover,
-  .nav__mobile-links a:focus-visible {
+  .nav__mobile-links a:not(.btn):hover,
+  .nav__mobile-links a:not(.btn):focus-visible {
     color: var(--color-primary);
   }
 
